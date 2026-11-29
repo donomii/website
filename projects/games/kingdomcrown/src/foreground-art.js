@@ -1,64 +1,35 @@
 function loadArt(file) {
     const image = new Image();
     const url = new URL(`../art/${file}.webp`, import.meta.url).href;
-    image.addEventListener("error", () => {
-        recoverArt(image, url).catch((error) => console.error(`Could not load foreground artwork at ${url}.`, error));
-    }, { once: true });
-    image.src = url;
+    if (file === "herald" || file === "structures") {
+        loadPackedArt(image, file).catch((error) => {
+            console.warn(`Could not load packed foreground artwork at ${url}. Retrying the original sheet.`, error);
+            image.src = url;
+        });
+    } else {
+        image.src = url;
+    }
     return image;
 }
 
-async function recoverArt(image, url) {
-    const chunks = [];
-    let offset = 0;
-    let size = null;
-    do {
-        const end = size === null ? offset + 65535 : Math.min(size - 1, offset + 65535);
-        const { buffer, total } = await readArtRange(url, offset, end);
-        if (size !== null && size !== total) {
-            throw new Error("Artwork size changed while retrying its download.");
+async function loadPackedArt(image, file) {
+    // Keep transfers small so the host can serve the full sheets without truncating them.
+    const chunks = await Promise.all([1, 2, 3].map(async (part) => {
+        const url = new URL(`../art/${file}.${part}.b64`, import.meta.url);
+        const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+        if (!response.ok) {
+            throw new Error(`Expected artwork at ${url}, received HTTP ${response.status}.`);
         } else {
-            size = total;
-            chunks.push(buffer);
-            offset += buffer.byteLength;
+            const decoded = atob((await response.text()).trim());
+            return Uint8Array.from(decoded, (character) => character.charCodeAt(0));
         }
-    } while (offset < size);
+    }));
     const objectUrl = URL.createObjectURL(new Blob(chunks, { type: "image/webp" }));
     try {
         image.src = objectUrl;
         await image.decode();
     } finally {
         URL.revokeObjectURL(objectUrl);
-    }
-}
-
-async function readArtRange(url, start, end) {
-    for (let attempt = 0; ; attempt += 1) {
-        try {
-            const response = await fetch(url, {
-                headers: { Range: `bytes=${start}-${end}` },
-                cache: "no-store",
-                signal: AbortSignal.timeout(8000),
-            });
-            const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get("content-range") ?? "");
-            const total = range === null ? 0 : Number(range[3]);
-            const last = Math.min(total - 1, end);
-            if (response.status !== 206 || range === null || Number(range[1]) !== start || Number(range[2]) !== last || last < start) {
-                await response.body?.cancel();
-                throw new Error(`Expected an artwork byte range from ${start} to ${end}, received HTTP ${response.status}.`);
-            } else {
-                const buffer = await response.arrayBuffer();
-                if (buffer.byteLength === last - start + 1) {
-                    return { buffer, total };
-                } else {
-                    throw new Error(`Incomplete artwork range at byte ${start}.`);
-                }
-            }
-        } catch (error) {
-            if (attempt === 2) {
-                throw error;
-            }
-        }
     }
 }
 
