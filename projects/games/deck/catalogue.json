@@ -1,5 +1,14 @@
 [
   {
+    "name": "Quell",
+    "games": [
+      {
+        "name": "Quell",
+        "url": "/projects/games/quell/index.html"
+      }
+    ]
+  },
+  {
     "name": "Glassworks",
     "games": [
       {
