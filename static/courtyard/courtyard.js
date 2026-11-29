@@ -1568,6 +1568,7 @@ function start() {
         st.button?.addEventListener("click", () => goToZone(st.zone.id));
     }
     destination.add(new Option("Stars & Ships · 3D Orbit", "./orbit.html"));
+    destination.add(new Option("Glassworks · VR glass puzzle", "../../projects/games/glassworks/index.html"));
     destination.add(new Option("Asteroid Farmer · 2D", "../../projects/games/asteroid-farmer/index.html"));
     destination.add(new Option("Accumulative Station · 2D", "../../projects/games/accumulative-station/index.html"));
     destination.add(new Option("Games Aquarium · 2D", "../../projects/games/games-aquarium/index.html"));

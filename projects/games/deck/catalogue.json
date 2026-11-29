@@ -1,5 +1,14 @@
 [
   {
+    "name": "Glassworks",
+    "games": [
+      {
+        "name": "Glassworks",
+        "url": "/projects/games/glassworks/index.html"
+      }
+    ]
+  },
+  {
     "name": "Cinder Circuit",
     "games": [
       {
