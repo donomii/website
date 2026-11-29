@@ -36,13 +36,12 @@
       // floor items, fixtures, walls, stairs, class abilities, cards, and mode
       // switching) happen directly on the 3D tabletop via physical grabs, drops,
       // gestures, Mode Totems, and 3D Tactical Cards.
-      const VR_CONTROL_COLS = 3;
+      const VR_CONTROL_COLS = 2;
       const VR_CONTROL_BUTTONS = [
-        { label: "Level", action: "vr:level" }, { label: "Overhead", action: "vr:overhead" }, { label: "Doll Mode", action: "vr:dolls" },
-        { label: "Art Style", action: "vr:art" }, { label: "Reset View", action: "vr:reset" }, { label: "Exit VR", action: "vr:exit" }
+        { label: "Level", action: "vr:level" }, { label: "Art Style", action: "vr:art" }
       ];
-      // Compact 2-row utility bar tucked off to the left corner of the diorama.
-      const VR_PANEL = { offsetX: -0.68, offsetY: 0.04, offsetZ: 0.18, width: 0.44, height: 0.22 };
+      // Compact 1-row utility bar tucked off to the left corner of the diorama.
+      const VR_PANEL = { offsetX: -0.68, offsetY: 0.04, offsetZ: 0.18, width: 0.34, height: 0.14 };
 
       let vrSession = null;
       let vrSessionMode = null;   // "immersive-vr" | "immersive-ar" while active
@@ -282,25 +281,18 @@
       const vrHands = new Map();
 
       function vrDollMode() {
-        if (vrDollModeValue === null) {
-          const settings = typeof readSettings === "function" ? readSettings() : {};
-          vrDollModeValue = settings.vrDollMode === "dungeon" ? "dungeon" : "billboard";
-        }
-        return vrDollModeValue;
+        vrDollModeValue = "billboard";
+        return "billboard";
       }
 
-      function vrSetDollMode(mode) {
-        vrDollModeValue = mode === "billboard" ? "billboard" : "dungeon";
-        if (typeof readSettings === "function" && typeof writeSettings === "function") {
-          const settings = readSettings();
-          settings.vrDollMode = vrDollModeValue;
-          writeSettings(settings);
-        }
-        return vrDollModeValue;
+      function vrSetDollMode() {
+        vrDollModeValue = "billboard";
+        return "billboard";
       }
 
       function vrToggleDollMode() {
-        return vrSetDollMode(vrDollMode() === "billboard" ? "dungeon" : "billboard");
+        vrDollModeValue = "billboard";
+        return "billboard";
       }
 
       // ---------------------------------------------------------------------
@@ -2686,8 +2678,8 @@
         return vrPaneFrame("palette", head);
       }
 
-      function vrEmitHud(headPosition) {
-        return vrEmitFrameQuad(vrHudFrame(headPosition), vrPaneExtent(vrHud));
+      function vrEmitHud() {
+        return [];
       }
 
       // What a grip at this pointer ray takes hold of: an inventory ITEM when
@@ -4628,6 +4620,7 @@
         vrDollYaw,
         vrDirYaw,
         vrHudModel,
+        vrEmitHud,
         vrCreateHandState,
         vrReadGamepad,
         vrSourceIsHand,

@@ -5,6 +5,7 @@
   "appFiles": [
     "index.html",
     "sw.js",
+    "vendor/crawlmap/LICENSE",
     "vendor/crawl/LICENSE",
     "vendor/crawl/crawl-ref/source/rltiles/license.txt",
     "vendor/crawl/crawl-ref/source/domino-data.h",
@@ -111,7 +112,8 @@
     "src/runtime/systems/weather.js",
     "src/vaults.generated.js",
     "styles.css",
-    "vendor/crawl/LICENSE"
+    "vendor/crawl/LICENSE",
+    "vendor/crawlmap/crawlmap.js"
   ],
   "assetCount": 2084,
   "assets": [

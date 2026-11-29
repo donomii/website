@@ -4,7 +4,7 @@
 // served stale until CACHE_VERSION was bumped by hand, which looked like fixes
 // "breaking again". Network-first means a reload always picks up new code.)
 
-const CACHE_VERSION = "cotb-v70-vr-billboard-default";
+const CACHE_VERSION = "cotb-v72-vr-clean-tabletop";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,6 +38,7 @@ const APP_SHELL = [
   "./src/runtime/render/ui_chrome.js",
   "./src/runtime/engine/classes.js",
   "./src/runtime/engine/mapgen.js",
+  "./vendor/crawlmap/crawlmap.js",
   "./src/runtime/engine/dcss_layouts.js",
   "./src/runtime/engine/expedition_layouts.js",
   "./src/runtime/io/persistence.js",

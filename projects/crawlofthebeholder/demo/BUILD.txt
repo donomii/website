@@ -1,7 +1,7 @@
 Crawl of the Beholder
 version: 0.3.105
 entrypoint: index.html
-app files: 109
+app files: 111
 metadata files: 3
 assets: 2084
 

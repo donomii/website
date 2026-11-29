@@ -100,7 +100,7 @@ const COTB_SCRIPTS = [
     "src/runtime/systems/charms.js",
     "src/runtime/render/mobile.js",
     "src/runtime/render/vr_feedback.js?v=3",
-    "src/runtime/render/vr.js?v=0.5.56",
+    "src/runtime/render/vr.js?v=0.5.57",
     "src/runtime/systems/short_expedition.js",
     "src/runtime/systems/game_modes.js",
     "src/runtime/io/dev_options.js",
@@ -403,10 +403,8 @@ export async function createBeholderExhibit(scene, posX = -5.8, posZ = -3.5) {
         return mesh;
     }
 
-    // Floating VR HUD banner behind the diorama
-    makeFloatingPane("hud", 0.96, 0.48, 0, 1.34, -1.04, 0, -0.14, false);
-    // Floating VR Control Palette on the left
-    makeFloatingPane("palette", 0.54, 0.54, -1.14, 1.12, 0.08, 0.46, -0.10, true);
+    // Floating VR Control Palette on the left (compact Art Style / Level bar)
+    makeFloatingPane("palette", 0.42, 0.21, -1.08, 1.06, 0.08, 0.46, -0.10, true);
     // Floating VR Party Pane on the right-rear
     makeFloatingPane("party", 0.50, 0.50, 1.06, 1.18, -0.58, -0.34, -0.10, true);
     // Floating VR Inventory Pane on the right-front
@@ -463,7 +461,6 @@ export async function createBeholderExhibit(scene, posX = -5.8, posZ = -3.5) {
         if (out.atlasDirty) atlasTex.needsUpdate = true;
         if (out.normalDirty) normalTex.needsUpdate = true;
 
-        bindPaneTexture("hud", out.panes.hud, out.hudDirty);
         bindPaneTexture("palette", out.panes.panel, out.panelDirty);
         bindPaneTexture("party", out.panes.party, out.partyDirty);
         bindPaneTexture("inventory", out.panes.inv, out.invDirty);

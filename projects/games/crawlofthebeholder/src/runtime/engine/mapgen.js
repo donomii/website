@@ -21,23 +21,7 @@
     with (context) {
       const DEFAULTS = { width: 24, height: 18, rooms: 5, minRoom: 3, maxRoom: 7 };
 
-      // ── Seeded RNG ──────────────────────────────────────────────────────────
-      function hashStr(text) {
-        let h = 2166136261;
-        const s = String(text);
-        for (let i = 0; i < s.length; i += 1) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
-        return h >>> 0 || 1;
-      }
-      // Returns a deterministic [0,1) generator for a seed, or Math.random when
-      // no seed is given (e.g. the harness's own deterministic Math in tests).
-      function makeRng(seed) {
-        if (seed === undefined || seed === null) return Math.random;
-        let s = (typeof seed === "number" ? (seed >>> 0) : hashStr(seed)) || 1;
-        return function () {
-          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-          return s / 4294967296;
-        };
-      }
+      const { makeRng, generateLayout } = CrawlMap;
 
       // ── DCSS-flavoured biomes by depth ─────────────────────────────────────
       // tag biases monster selection; assetHint matches a baked branch floor for
@@ -88,62 +72,6 @@
         if (!tag) return monsters;
         const matched = monsters.filter((m) => _matchesTag(m, tag));
         return matched.length >= 3 ? matched : monsters;
-      }
-
-      // ── Layout: non-overlapping rooms joined by corridors (+ a loop or two) ──
-      function generateLayout(opts = {}) {
-        const cfg = { ...DEFAULTS, ...opts };
-        const rng = opts.rng || makeRng(opts.seed);
-        const rint = (n) => Math.floor(rng() * n);
-        const rrange = (lo, hi) => lo + rint(hi - lo + 1);
-        const W = cfg.width;
-        const H = cfg.height;
-        const grid = Array.from({ length: H }, () => Array.from({ length: W }, () => "x"));
-
-        const carveRoom = (r) => {
-          for (let y = r.y; y < r.y + r.h; y += 1) {
-            for (let x = r.x; x < r.x + r.w; x += 1) grid[y][x] = ".";
-          }
-        };
-        const carveH = (x0, x1, y) => { for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x += 1) grid[y][x] = "."; };
-        const carveV = (y0, y1, x) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y += 1) grid[y][x] = "."; };
-        const connect = (a, b) => {
-          if (rng() < 0.5) { carveH(a.cx, b.cx, a.cy); carveV(a.cy, b.cy, b.cx); }
-          else { carveV(a.cy, b.cy, a.cx); carveH(a.cx, b.cx, b.cy); }
-        };
-
-        const rooms = [];
-        const overlaps = (r) => rooms.some((o) =>
-          r.x < o.x + o.w + 1 && r.x + r.w + 1 > o.x && r.y < o.y + o.h + 1 && r.y + r.h + 1 > o.y);
-
-        let attempts = 0;
-        while (rooms.length < cfg.rooms && attempts < cfg.rooms * 12) {
-          attempts += 1;
-          const w = rrange(cfg.minRoom, cfg.maxRoom);
-          const h = rrange(cfg.minRoom, cfg.maxRoom);
-          const x = rrange(1, W - w - 2);
-          const y = rrange(1, H - h - 2);
-          const room = { x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1) };
-          if (overlaps(room)) continue;
-          carveRoom(room);
-          rooms.push(room);
-        }
-
-        // Spanning chain guarantees connectivity…
-        for (let i = 1; i < rooms.length; i += 1) connect(rooms[i - 1], rooms[i]);
-        // …plus a couple of extra links so levels aren't pure trees (loops).
-        const loops = Math.min(2, Math.max(0, rooms.length - 2));
-        for (let i = 0; i < loops; i += 1) {
-          const a = rooms[rint(rooms.length)];
-          const b = rooms[rint(rooms.length)];
-          if (a !== b) connect(a, b);
-        }
-
-        // Re-seal the outer border.
-        for (let x = 0; x < W; x += 1) { grid[0][x] = "x"; grid[H - 1][x] = "x"; }
-        for (let y = 0; y < H; y += 1) { grid[y][0] = "x"; grid[y][W - 1] = "x"; }
-
-        return { rows: grid.map((row) => row.join("")), rooms, width: W, height: H };
       }
 
       // Place doors where a one-tile corridor passes through a wall gap into a
