@@ -8,7 +8,8 @@ class SoundController {
         this.enabled = true;
         this.context = null;
         this.master = null;
-        this.drone = null;
+        this.ambience = null;
+        this.ambienceLevel = 0;
         this.supported = window.AudioContext !== undefined || window.webkitAudioContext !== undefined;
         this.updateButton();
     }
@@ -33,20 +34,48 @@ class SoundController {
         this.master = this.context.createGain();
         this.master.gain.value = 0;
         this.master.connect(this.context.destination);
-        const filter = this.context.createBiquadFilter();
+        this.ambience = this.context.createGain();
+        this.ambience.gain.value = 0;
+        this.ambience.connect(this.master);
+        this.startAmbience();
+    }
+
+    startAmbience() {
+        const context = this.context;
+        const wash = context.createBuffer(1, context.sampleRate * 3, context.sampleRate);
+        const samples = wash.getChannelData(0);
+        for (let index = 0; index < samples.length; index += 1) {
+            samples[index] = (Math.random() * 2 - 1) * Math.sin(index / samples.length * Math.PI);
+        }
+        const water = context.createBufferSource();
+        water.buffer = wash;
+        water.loop = true;
+        const filter = context.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.value = 220;
-        filter.Q.value = 2.5;
-        filter.connect(this.master);
-        const droneGain = this.context.createGain();
-        droneGain.gain.value = 0.075;
-        droneGain.connect(filter);
-        this.drone = this.context.createOscillator();
-        this.drone.type = "sawtooth";
-        this.drone.frequency.value = 43.65;
-        this.drone.detune.value = -7;
-        this.drone.connect(droneGain);
-        this.drone.start();
+        filter.frequency.value = 480;
+        water.connect(filter);
+        filter.connect(this.ambience);
+        water.start();
+        for (const frequency of [49, 73.4]) {
+            const drone = context.createOscillator();
+            const gain = context.createGain();
+            drone.type = "sine";
+            drone.frequency.value = frequency;
+            gain.gain.value = 0.16;
+            drone.connect(gain);
+            gain.connect(this.ambience);
+            drone.start();
+        }
+    }
+
+    setAmbience(active, danger) {
+        const level = active ? danger ? 0.24 : 0.115 : 0;
+        if (this.ambience === null || level === this.ambienceLevel) {
+            return;
+        } else {
+            this.ambienceLevel = level;
+            this.ambience.gain.setTargetAtTime(level, this.context.currentTime, 0.75);
+        }
     }
 
     resumeContext() {
@@ -100,6 +129,9 @@ class SoundController {
 
     soundEvent(event) {
         switch (event.type) {
+            case "hoofbeat":
+                this.tone(92, 0.1, "triangle", 0.035, 39);
+                break;
             case "collect":
                 this.tone(410 + event.value * 35, 0.13, "sine", 0.18);
                 break;
@@ -122,10 +154,10 @@ class SoundController {
                 this.tone(event.type === "charnel-harvest" ? 118 : 248, 0.22, "sine", 0.12, 352);
                 break;
             case "spire-shot":
-                this.tone(480, 0.12, "square", 0.09, 170);
+                this.tone(370, 0.18, "triangle", 0.07, 110);
                 break;
             case "human-fall":
-                this.tone(155, 0.16, "square", 0.1, 80);
+                this.tone(155, 0.16, "triangle", 0.08, 73);
                 break;
             case "site-collapse":
             case "structure-collapse":
@@ -135,7 +167,12 @@ class SoundController {
                 break;
             case "wave-warning":
             case "wave":
-                this.tone(event.type === "wave" ? 82 : 110, 0.55, "square", 0.13, 55);
+                this.tone(event.type === "wave" ? 73.4 : 98, 1.1, "triangle", 0.13, 58);
+                this.tone(147, 0.8, "sine", 0.09, 132, 0.19);
+                break;
+            case "wave-cleared":
+                this.tone(196, 0.65, "sine", 0.085);
+                this.tone(293.7, 0.85, "sine", 0.055, 293.7, 0.16);
                 break;
             case "finale":
                 this.tone(55, 1.65, "triangle", 0.24, 39);

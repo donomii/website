@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script src="/projects/games/deck/deck.js"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#071014">
@@ -11,25 +10,25 @@
 </head>
 <body>
     <main id="game-shell" aria-label="The Crown Below game">
-        <canvas id="world" aria-label="Hold left or right to ride. Tap or hold a highlighted landmark to pay."></canvas>
+        <canvas id="world" aria-label="The Crown Below game world"></canvas>
         <section id="hud" class="hud is-hidden" aria-label="Game status">
             <div class="readout" title="Dread purse. Ride through wisps to collect it. Tap or hold at a site to pay one coin at a time.">
                 <span class="readout-label">Dread</span>
                 <span id="purse-coin" aria-hidden="true"></span>
                 <strong id="dread-value">12</strong>
             </div>
-            <div class="readout" title="Heart is base health. Zero ends the run.">
+            <div class="readout heart-readout" title="Heart health. Protect it from raiders." hidden>
                 <span class="readout-label">Heart</span>
                 <strong id="heart-value">320</strong>
             </div>
-            <div class="readout raid-readout" title="Shows the next raid's direction and arrival time. During the siege it shows the reserve countdown, then remaining enemies.">
-                <span class="readout-label">Raid</span>
-                <strong id="wave-value">West · 8s</strong>
+            <div class="readout raid-readout" title="Time until the next raid, then the direction and number of raiders still on the trail.">
+                <strong id="wave-value">Quiet · 28s</strong>
             </div>
         </section>
 
+        <button id="pause-button" class="text-button pause-control" type="button" title="Pause the game." hidden>Pause</button>
         <details id="options" class="options">
-            <summary class="text-button" title="Open controls and detailed game status">Menu</summary>
+            <summary class="text-button" title="Open the guide, sound control, and detailed game status">Guide</summary>
             <section class="menu-panel" aria-label="Controls and status">
                 <div id="menu-status" class="menu-status is-hidden">
                     <div class="meter-readout" title="Veil is your health. Recover near the Heart when enemies are away.">
@@ -53,7 +52,6 @@
                     <p id="objective" class="objective">Awaken the four buried Broods</p>
                 </div>
                 <nav class="hud-actions" aria-label="Game options">
-                    <button id="pause-button" class="text-button" type="button" title="Pause the simulation." hidden>Pause</button>
                     <button id="help-button" class="text-button" type="button" title="Open the controls and readout guide.">How to play</button>
                     <button id="sound-button" class="text-button" type="button" title="Turn ambient and feedback sounds off or on.">Sound on</button>
                 </nav>
@@ -63,7 +61,7 @@
         <div id="notice" class="notice is-hidden" role="status" aria-live="polite"></div>
         <button id="interaction" type="button" class="interaction is-hidden">
             <span id="interaction-label">Awaken Brood</span>
-            <span id="interaction-cost" class="interaction-cost">8 Dread</span>
+            <span id="interaction-cost" class="interaction-cost">8</span>
         </button>
 
         <div id="title-overlay" class="start-control">
@@ -84,7 +82,7 @@
                     </article>
                     <article>
                         <h3>Broods</h3>
-                        <p>Active Broods automatically hatch crawlers. Higher levels are tougher, hatch faster, and eventually call brutes. Their small bars appear only after taking damage.</p>
+                        <p>Wake a standing stone near the Heart for your first defenders. Stay close to a Brood under attack to help it hatch faster. Its glow turns gold while you rally it.</p>
                     </article>
                     <article>
                         <h3>Recruit workers</h3>
@@ -92,7 +90,7 @@
                     </article>
                     <article>
                         <h3>Build</h3>
-                        <p>Pay at any highlighted site to build or upgrade it. Staffed Pastures pay Dread directly, Spires attack, Barricades repair, and Charnel Yards harvest remains.</p>
+                        <p>Pay at any highlighted foundation. Spires fire, Barricades block the trail, and Pastures and Charnel Yards leave Dread for you to collect. These buildings work once an Acolyte arrives.</p>
                     </article>
                     <article>
                         <h3>Defend</h3>
@@ -104,7 +102,7 @@
                     </article>
                     <article>
                         <h3>Final siege</h3>
-                        <p>Awaken four Broods and spend 16 Dread at the Heart to start the siege. Defend both sides and watch the Raid readout for reinforcements.</p>
+                        <p>Awaken four Broods and pay 16 Dread at the Heart to start the siege. Upgrade the inner Broods or staff defenses first. Attackers arrive on both sides, with reserves close behind.</p>
                     </article>
                 </div>
                 <p class="pause-note">Use Enter or A (Cross) to start, resume, or replay. Use Escape or the gamepad Start (Options) button to pause or resume. The bottom map shows your position and landmarks. Job marks are red when vacant, gold while a worker travels, and teal when staffed.</p>

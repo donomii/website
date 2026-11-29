@@ -12,8 +12,8 @@ export const EXPANSION_CONFIG = Object.freeze({
         Object.freeze({ id: "charnel-1", type: "charnel", x: 960 }),
         Object.freeze({ id: "pasture-1", type: "pasture", x: 1140 }),
         Object.freeze({ id: "barricade-1", type: "barricade", x: 1320 }),
-        Object.freeze({ id: "spire-2", type: "spire", x: 1860 }),
-        Object.freeze({ id: "spire-3", type: "spire", x: 2340 }),
+        Object.freeze({ id: "spire-2", type: "spire", x: 1495 }),
+        Object.freeze({ id: "spire-3", type: "spire", x: 2705 }),
         Object.freeze({ id: "barricade-2", type: "barricade", x: 2880 }),
         Object.freeze({ id: "pasture-2", type: "pasture", x: 3060 }),
         Object.freeze({ id: "charnel-2", type: "charnel", x: 3240 }),
@@ -23,7 +23,7 @@ export const EXPANSION_CONFIG = Object.freeze({
         pasture: Object.freeze({
             name: "Nightmare Pasture",
             role: "Reaper",
-            detail: "A staffed Pasture adds Dread to your balance wherever you are.",
+            detail: "Reapers leave Dread here for you to collect as you ride past.",
             costs: Object.freeze([10, 18, 28]),
             health: Object.freeze([0, 100, 165, 245]),
             intervals: Object.freeze([0, 8, 6, 4.5]),
@@ -169,7 +169,7 @@ function describeCampInteraction(state, camp) {
             kind: "camp",
             targetId: camp.id,
             action: "recruit-acolyte",
-            label: "RECRUIT ACOLYTE",
+            label: "Recruit Acolyte",
             detail: "Spend Dread to recruit an Acolyte who will take an available structure job.",
             cost: EXPANSION_CONFIG.recruitCost,
             affordable: state.dread >= EXPANSION_CONFIG.recruitCost,
@@ -194,11 +194,11 @@ function describeStructureInteraction(state, structure) {
     const distance = Math.abs(structure.x - state.player.x);
     const staffing = structure.workerId === null ? " Its worker job is vacant." : " An Acolyte holds its worker job.";
     if (structure.level === 0) {
-        return makeStructureInteraction(state, structure, "build-structure", `BUILD ${definition.name.toUpperCase()}`, definition.costs[0], definition.detail + staffing, distance);
+        return makeStructureInteraction(state, structure, "build-structure", `Build ${definition.name}`, definition.costs[0], definition.detail + staffing, distance);
     } else {
         if (structure.level < 3) {
             const cost = definition.costs[structure.level];
-            return makeStructureInteraction(state, structure, "upgrade-structure", `UPGRADE ${definition.name.toUpperCase()} TO ${structure.level + 1}`, cost, definition.detail + staffing, distance);
+            return makeStructureInteraction(state, structure, "upgrade-structure", `Upgrade ${definition.name} · ${structure.level + 1}`, cost, definition.detail + staffing, distance);
         } else {
             return {
                 kind: "structure",
@@ -373,7 +373,7 @@ function updateFixedStructures(state, dt, random) {
 function runStaffedStructure(state, structure, dt, random) {
     switch (structure.type) {
         case "pasture":
-            updatePasture(state, structure, dt);
+            updatePasture(state, structure, dt, random);
             break;
         case "spire":
             updateSpire(state, structure, dt);
@@ -389,13 +389,20 @@ function runStaffedStructure(state, structure, dt, random) {
     }
 }
 
-function updatePasture(state, structure, dt) {
+function updatePasture(state, structure, dt, random) {
     const definition = structureDefinition(structure.type);
     structure.productionTimer -= dt;
     if (structure.productionTimer <= 0) {
         const value = definition.yields[structure.level];
-        state.dread += value;
+        const harvest = state.wisps.find((wisp) => wisp.sourceId === structure.id);
         structure.productionTimer += definition.intervals[structure.level];
+        if (harvest?.value >= value * 2) {
+            return;
+        } else if (harvest === undefined) {
+            addWisp(state, structure.x, value, random(), structure.id);
+        } else {
+            harvest.value = Math.min(harvest.value + value, value * 2);
+        }
         state.events.push({ type: "pasture-yield", x: structure.x, value });
     } else {
         structure.productionTimer = Math.max(Number.EPSILON, structure.productionTimer);
@@ -508,12 +515,13 @@ function structureDefinition(type) {
     }
 }
 
-function addWisp(state, x, value, phase) {
+function addWisp(state, x, value, phase, sourceId = null) {
     state.wisps.push({
         id: nextId(state, "wisp"),
         x: clamp(x, 70, EXPANSION_CONFIG.worldWidth - 70),
         value,
         phase: phase * Math.PI * 2,
+        sourceId,
     });
 }
 

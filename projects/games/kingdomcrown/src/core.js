@@ -13,14 +13,24 @@ export const CONFIG = Object.freeze({
     interactionRange: 112,
     finalRitualCost: 16,
     finalAssaultDistance: 780,
-    finalReserveDelay: 7,
-    sitePositions: Object.freeze([615, 1500, 2700, 3585]),
+    finalReserveDelay: 8,
+    siegeVanguard: Object.freeze(["soldier", "archer", "soldier", "torchbearer", "archer"]),
+    siegeReserves: Object.freeze(["torchbearer", "soldier", "archer", "torchbearer", "soldier"]),
+    sitePositions: Object.freeze([615, 1860, 2340, 3585]),
     grovePositions: Object.freeze([260, 770, 1060, 1320, 1840, 2360, 2880, 3140, 3430, 3940]),
     siteCosts: Object.freeze([8, 14, 22]),
     siteHealth: Object.freeze([0, 145, 215, 300]),
     siteSpawnIntervals: Object.freeze([0, 5.5, 4.4, 3.5]),
     siteHorrorLimits: Object.freeze([0, 2, 3, 4]),
-    firstWaveDelay: 8,
+    broodRallyRange: 145,
+    broodThreatRange: 310,
+    broodRallyHaste: 1.85,
+    firstWaveDelay: 28,
+    waveWarningDuration: 6,
+    respiteDuration: 28,
+    minimumRespite: 19,
+    waveApproachDistance: 360,
+    waveMinimumDistance: 820,
     waveEntryMargin: 285,
     wispLimit: 18,
 });
@@ -113,6 +123,12 @@ export function restartGame(seed = Date.now()) {
 
 export function activeSiteCount(state) {
     return state.sites.filter((site) => site.level > 0).length;
+}
+
+export function broodRallied(state, site) {
+    return site.level > 0 && state.player.reformTimer === 0
+        && Math.abs(state.player.x - site.x) <= CONFIG.broodRallyRange
+        && state.humans.some((human) => human.hp > 0 && Math.abs(human.x - site.x) <= CONFIG.broodThreatRange);
 }
 
 export function assaultSides(wave) {
@@ -240,7 +256,11 @@ function updatePlayer(state, input, dt) {
             ? Math.min(player.maxVeil, player.veil + CONFIG.heartVeilRecovery * dt)
             : player.veil;
         player.vx = input.stop ? 0 : player.vx;
+        const previousBeat = Math.floor(player.gaitPhase * 2);
         const becameExhausted = updateRidingPlayer(player, input, dt, CONFIG.worldWidth);
+        if (Math.floor(player.gaitPhase * 2) !== previousBeat) {
+            state.events.push({ type: "hoofbeat", x: player.x - player.facing * 20, facing: player.facing });
+        }
         if (becameExhausted) {
             setNotice(state, "Your steed slows to recover stamina.", 3);
         } else {
@@ -314,7 +334,6 @@ function buySiteLevel(state, interaction) {
         site.hp = site.maxHp;
         site.spawnTimer = 1.1;
         state.events.push({ type: "awaken", x: site.x, level: site.level });
-        setNotice(state, site.level === 1 ? "Brood awakened" : `Brood upgraded to level ${site.level}`, 2.4);
     }
 }
 
@@ -322,17 +341,17 @@ function completeFinalRitual(state) {
     state.ritualStarted = true;
     state.siegeReserveTimer = CONFIG.finalReserveDelay;
     state.events.push({ type: "finale", x: state.heart.x });
-    spawnSiegeGroup(state, ["soldier", "archer", "soldier"]);
+    spawnSiegeGroup(state, CONFIG.siegeVanguard);
     setNotice(state, "Siege begins", 3);
 }
 
 function describeSiteInteraction(state, site) {
     if (site.level === 0) {
-        return makeInteraction(state, site, "awaken", "AWAKEN BROOD", CONFIG.siteCosts[0], "Plant an eldritch Brood that periodically summons crawlers.");
+        return makeInteraction(state, site, "awaken", "Wake Brood", CONFIG.siteCosts[0], "Hatches crawlers that defend the trail.");
     } else {
         if (site.level < 3) {
             const cost = CONFIG.siteCosts[site.level];
-            return makeInteraction(state, site, "upgrade", `UPGRADE BROOD TO LEVEL ${site.level + 1}`, cost, "Higher levels gain health and summon horrors more quickly.");
+            return makeInteraction(state, site, "upgrade", `Upgrade Brood · ${site.level + 1}`, cost, "Hatches more defenders and takes more damage before collapsing.");
         } else {
             return {
                 kind: "site",
@@ -378,8 +397,8 @@ function describeHeartInteraction(state) {
             kind: "heart",
             targetId: state.heart.id,
             action: "finale",
-            label: "START FINAL SIEGE",
-            detail: "Spend Dread to begin the ritual. Prepare for attacks from both sides and a second wave seven seconds later.",
+            label: "Begin final siege",
+            detail: "Crusaders attack both sides, with reserves close behind. Upgrade your Broods or staff defenses first.",
             cost: CONFIG.finalRitualCost,
             affordable: state.dread >= CONFIG.finalRitualCost,
         };
@@ -389,7 +408,8 @@ function describeHeartInteraction(state) {
 function updateSites(state, dt) {
     for (const site of state.sites) {
         if (site.level > 0) {
-            site.spawnTimer = Math.max(0, site.spawnTimer - dt);
+            const pace = broodRallied(state, site) ? CONFIG.broodRallyHaste : 1;
+            site.spawnTimer = Math.max(0, site.spawnTimer - dt * pace);
             const living = state.horrors.filter((horror) => horror.sourceId === site.id && horror.hp > 0).length;
             if (site.spawnTimer === 0 && living < CONFIG.siteHorrorLimits[site.level]) {
                 spawnHorror(state, site);
@@ -655,8 +675,6 @@ function updateNaturalWisps(state, dt, random) {
             const groveIndex = Math.floor(random() * CONFIG.grovePositions.length);
             const groveX = CONFIG.grovePositions[groveIndex];
             addWisp(state, groveX + (random() - 0.5) * 125, 2, random());
-        } else {
-            state.wisps = state.wisps.slice(0, CONFIG.wispLimit);
         }
         state.wispTimer = 3.5 + random() * 2;
     } else {
@@ -668,13 +686,20 @@ function updateAssaults(state, dt) {
     if (state.ritualStarted) {
         state.waveWarning = false;
         updateSiegeReserve(state, dt);
+    } else if (state.waveTimer === null) {
+        if (state.humans.length === 0) {
+            state.waveTimer = Math.max(CONFIG.minimumRespite, CONFIG.respiteDuration - (state.wave - 1) * 2);
+            state.events.push({ type: "wave-cleared", x: state.heart.x, wave: state.wave });
+        } else {
+            return;
+        }
     } else {
         state.waveTimer -= dt;
         if (state.waveTimer <= 0) {
             spawnHumanWave(state);
-            state.waveTimer = Math.max(14, 19 - state.wave * 1.25);
+            state.waveTimer = null;
             state.waveWarning = false;
-        } else if (state.waveTimer <= 5 && !state.waveWarning) {
+        } else if (state.waveTimer <= CONFIG.waveWarningDuration && !state.waveWarning) {
             state.waveWarning = true;
             state.events.push({ type: "wave-warning", x: state.heart.x });
         } else {
@@ -686,14 +711,17 @@ function updateAssaults(state, dt) {
 function spawnHumanWave(state) {
     state.wave += 1;
     const sides = assaultSides(state.wave);
-    const count = Math.min(6, 3 + Math.floor(state.wave / 2));
+    const count = Math.min(5, 2 + Math.floor(state.wave / 2) - Number(sides.length === 2 && state.wave <= 3));
     const types = Array.from({ length: count }, (_, index) => humanTypeForWave(state.wave, index));
     for (const side of sides) {
-        const entry = side < 0 ? CONFIG.waveEntryMargin : CONFIG.worldWidth - CONFIG.waveEntryMargin;
+        const frontier = [...state.sites, ...state.structures].reduce((distance, landmark) => {
+            return landmark.level > 0 ? Math.max(distance, (landmark.x - state.heart.x) * side) : distance;
+        }, 0);
+        const distance = Math.max(CONFIG.waveMinimumDistance, frontier + CONFIG.waveApproachDistance);
+        const entry = clamp(state.heart.x + side * distance, CONFIG.waveEntryMargin, CONFIG.worldWidth - CONFIG.waveEntryMargin);
         spawnRaid(state, side, entry, types);
     }
     state.events.push({ type: "wave", x: state.heart.x, wave: state.wave });
-    setNotice(state, `Raid ${state.wave} · ${assaultDirection(state.wave)}`, 3);
 }
 
 function updateSiegeReserve(state, dt) {
@@ -703,7 +731,7 @@ function updateSiegeReserve(state, dt) {
         state.siegeReserveTimer = Math.max(0, state.siegeReserveTimer - dt);
         if (state.siegeReserveTimer === 0) {
             state.siegeReserveTimer = null;
-            spawnSiegeGroup(state, ["torchbearer", "soldier", "torchbearer"]);
+            spawnSiegeGroup(state, CONFIG.siegeReserves);
             state.events.push({ type: "siege-reserve", x: state.heart.x });
             setNotice(state, "Reinforcements arriving", 3);
         } else {
@@ -726,10 +754,10 @@ function spawnRaid(state, side, entry, types) {
 }
 
 function humanTypeForWave(wave, index) {
-    if (wave >= 2 && index % 4 === 2) {
+    if (wave >= 4 && index % 4 === 2) {
         return "torchbearer";
     } else {
-        if (index % 4 === 1) {
+        if (wave >= 2 && index % 4 === 1) {
             return "archer";
         } else {
             return "soldier";

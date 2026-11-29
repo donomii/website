@@ -1,4 +1,4 @@
-import { CONFIG, activeSiteCount, assaultSides, canSelectInteraction, getInteraction, getInteractions } from "./core.js";
+import { CONFIG, activeSiteCount, assaultSides, broodRallied, canSelectInteraction, getInteraction, getInteractions } from "./core.js";
 import { createCombatEffects } from "./combat-effects.js";
 import { structureWorkerReady } from "./expansion.js";
 import { drawFootShadow, drawLandmark, drawLocalLight, drawSelectionHalo, trail } from "./foreground-art.js";
@@ -33,6 +33,7 @@ class WorldRenderer {
         this.shake = 0;
         this.flash = 0;
         this.skyMood = 0;
+        this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         this.combat = createCombatEffects();
         this.resize();
     }
@@ -66,6 +67,16 @@ class WorldRenderer {
     consumeEvent(event) {
         this.combat.add(event, this.visualTime);
         switch (event.type) {
+            case "hoofbeat":
+                if (!this.reducedMotion && this.visible(event.x)) {
+                    this.burst(event.x - event.facing * 15, -4, "#b69e79", 3, 20);
+                } else {
+                    return;
+                }
+                break;
+            case "purchase-complete":
+                this.burst(event.x, -12, "#e7c58d", 9, 36);
+                break;
             case "collect":
                 this.burst(event.x, -58, COLORS.dread, 9, 65);
                 break;
@@ -114,8 +125,7 @@ class WorldRenderer {
             case "wave-warning":
             case "wave":
             case "siege-reserve":
-                this.flash = Math.max(this.flash, event.type === "wave" ? 0.42 : 0.22);
-                this.shake = Math.max(this.shake, event.type === "wave" ? 8 : 3);
+                this.flash = Math.max(this.flash, event.type === "wave" ? 0.22 : 0.09);
                 break;
             case "victory":
                 this.burst(event.x, -90, COLORS.gold, 26, 83);
@@ -153,17 +163,21 @@ class WorldRenderer {
         }
     }
 
-    render(state, elapsed, purse = null) {
+    render(state, elapsed, purse = null, action = null) {
         const dt = Math.min(0.05, Math.max(0, elapsed));
         this.visualTime += dt;
-        const mood = state.status === "victory" ? 1 : state.ritualStarted ? -1 : 0;
-        this.skyMood += (mood - this.skyMood) * Math.min(1, dt * 0.8);
+        const mood = state.status === "title" ? 0
+            : state.status === "victory" ? 1
+                : state.ritualStarted ? -1
+                    : state.waveTimer === null ? -0.68 : state.waveWarning ? -0.26 : 0.3;
+        this.skyMood += (mood - this.skyMood) * Math.min(1, dt * 0.55);
         this.updateCamera(state, dt);
         this.updateEffects(dt);
         const context = this.context;
         context.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
-        const shakeX = (Math.random() - 0.5) * this.shake;
-        const shakeY = (Math.random() - 0.5) * this.shake * 0.45;
+        const shake = this.reducedMotion ? 0 : this.shake;
+        const shakeX = (Math.random() - 0.5) * shake;
+        const shakeY = (Math.random() - 0.5) * shake * 0.45;
         context.save();
         context.translate(shakeX, shakeY);
         this.drawLandscape(state);
@@ -176,7 +190,7 @@ class WorldRenderer {
         this.drawEntities(state);
         this.combat.draw(context, this.groundY(), this.visualTime, (x) => this.visible(x));
         this.drawEffects();
-        this.drawPayment(state, purse);
+        this.drawPayment(state, purse, action);
         context.restore();
         switch (state.status) {
             case "title":
@@ -241,19 +255,34 @@ class WorldRenderer {
         }
     }
 
-    drawPayment(state, purse) {
+    landmarkPosition(state, action) {
+        const target = this.landmarkBounds(state, action);
+        return { x: 50 + (target.x - this.cameraX) / this.width * 100, y: this.groundY() / this.height * 100 };
+    }
+
+    drawPayment(state, purse, selected) {
         const payment = state.purchase;
-        if (payment === null || purse === null) {
+        if (payment === null) {
+            if (selected !== null && selected.cost <= 12) {
+                drawPurchaseCoins(this.context, { cost: selected.cost, coins: [] }, state.time,
+                    this.paymentAnchor(state, selected), null, this.groundY());
+            }
+        } else if (purse === null) {
             return;
         } else {
             const action = getInteraction(state, payment.targetId);
             if (action === null) {
                 return;
             } else {
-                drawPurchaseCoins(this.context, payment, state.time, this.landmarkBounds(state, action),
+                drawPurchaseCoins(this.context, payment, state.time, this.paymentAnchor(state, action),
                     this.worldPoint(purse.x, purse.y), this.groundY());
             }
         }
+    }
+
+    paymentAnchor(state, action) {
+        const anchor = this.landmarkBounds(state, action);
+        return { ...anchor, height: Math.max(115, anchor.height) };
     }
 
     groundY() {
@@ -287,9 +316,11 @@ class WorldRenderer {
             context.fill();
         }
 
-        const siege = Math.max(0, -this.skyMood);
-        const warning = state.ritualStarted ? siege * 0.48 : clamp((5 - state.waveTimer) / 5, 0, 1) * 0.24;
-        const sides = state.ritualStarted ? [-1, 1] : assaultSides(state.wave + 1);
+        const shadow = Math.max(0, -this.skyMood);
+        const approaching = state.waveTimer === null
+            ? 1 : clamp(1 - state.waveTimer / CONFIG.waveWarningDuration, 0, 1);
+        const warning = state.ritualStarted ? shadow * 0.42 : approaching * 0.23;
+        const sides = state.ritualStarted ? [-1, 1] : assaultSides(state.waveTimer === null ? state.wave : state.wave + 1);
         for (const side of sides) {
             const edge = side < 0 ? 0 : this.width;
             const light = context.createLinearGradient(edge, 0, edge - side * this.width * 0.65, 0);
@@ -298,21 +329,46 @@ class WorldRenderer {
             context.fillStyle = light;
             context.fillRect(-10, 0, this.width + 20, ground);
         }
-        this.drawMist(ground);
         const dawn = Math.max(0, this.skyMood);
         const light = context.createLinearGradient(0, 0, 0, ground);
-        light.addColorStop(0, `rgba(17, 22, 47, ${siege * 0.46})`);
+        light.addColorStop(0, `rgba(17, 22, 47, ${shadow * 0.55})`);
+        light.addColorStop(0.42, `rgba(22, 33, 56, ${shadow * 0.36})`);
         light.addColorStop(0.67, `rgba(245, 164, 87, ${dawn * 0.29})`);
         light.addColorStop(1, `rgba(251, 213, 154, ${dawn * 0.17})`);
         context.fillStyle = light;
         context.fillRect(0, 0, this.width, ground);
+        this.drawLakeSurface(ground, shadow);
+        this.drawMist(ground);
+    }
+
+    drawLakeSurface(ground, shadow) {
+        const context = this.context;
+        const time = this.reducedMotion ? 0 : this.visualTime;
+        context.save();
+        context.globalCompositeOperation = "screen";
+        context.lineCap = "round";
+        for (let index = 0; index < 21; index += 1) {
+            const depth = ((index * 73) % 101) / 101;
+            const y = ground * (0.69 + 0.22 * depth);
+            const x = ((index * 173 + this.width - this.cameraX * 0.09) % this.width + this.width) % this.width;
+            const spread = 6 + depth * 26;
+            const drift = Math.sin(time * (0.7 + depth) + index) * spread * 0.38;
+            const alpha = (Math.sin(time * 0.8 + index * 2.7) * 0.5 + 0.5) * (0.08 + shadow * 0.06);
+            context.strokeStyle = `rgba(204, 225, 215, ${alpha})`;
+            context.lineWidth = 0.7 + depth * 0.9;
+            context.beginPath();
+            context.moveTo(x + drift, y);
+            context.lineTo(x + drift + spread, y);
+            context.stroke();
+        }
+        context.restore();
     }
 
     drawMist(ground) {
         const context = this.context;
         const width = this.width + 360;
         for (let index = 0; index < 4; index += 1) {
-            const drift = this.visualTime * (9 + index * 4) - this.cameraX * 0.14;
+            const drift = (this.reducedMotion ? 0 : this.visualTime) * (5 + index * 3) - this.cameraX * 0.14;
             const x = ((drift + index * width / 4) % width + width) % width - 180;
             const y = ground - 26 - index * 31;
             context.save();
@@ -371,7 +427,7 @@ class WorldRenderer {
             drawFixedStructure(this.context, structure, this.groundY(), this.visualTime, nearby.has(structure.id), structureWorkerReady(state, structure));
         }
         for (const site of state.sites.filter((candidate) => this.visible(candidate.x, 180))) {
-            this.drawSite(site, nearby.has(site.id));
+            this.drawSite(site, nearby.has(site.id), broodRallied(state, site));
         }
         this.drawHeart(state);
     }
@@ -409,7 +465,7 @@ class WorldRenderer {
         }
     }
 
-    drawSite(site, selected) {
+    drawSite(site, selected, rallied) {
         const context = this.context;
         const ground = this.groundY();
         const active = site.level > 0;
@@ -422,7 +478,8 @@ class WorldRenderer {
 
         if (active) {
             const pulse = Math.sin(this.visualTime * 2.3 + site.x) * 0.06;
-            drawLocalLight(context, site.x, ground - height * 0.35, 78, "84, 225, 202", 0.2 + pulse);
+            const color = rallied ? "240, 195, 104" : "84, 225, 202";
+            drawLocalLight(context, site.x, ground - height * 0.35, 78, color, 0.2 + pulse);
         } else {
             drawLocalLight(context, site.x, ground - height * 0.6, 25, "84, 186, 173", 0.1);
         }
@@ -510,8 +567,9 @@ class WorldRenderer {
     }
 
     drawPlayer(player) {
-        drawMountedPlayer(this.context, player, this.groundY(), this.visualTime);
         const ground = this.groundY();
+        drawLocalLight(this.context, player.x, ground - 55, 93, "165, 206, 205", 0.14);
+        drawMountedPlayer(this.context, player, ground, this.visualTime);
         this.drawHealthBar(player.x, ground + 11, player.veil, player.maxVeil, 42, "#b093ec");
         this.drawHealthBar(player.x, ground + 17, player.stamina, player.maxStamina, 42, player.exhausted ? COLORS.violet : COLORS.gold);
     }
@@ -618,7 +676,7 @@ class WorldRenderer {
         context.fillStyle = `rgba(117, 23, 29, ${dangerAlpha})`;
         context.fillRect(0, 0, this.width, this.height);
         this.flash = Math.max(0, this.flash);
-        context.fillStyle = `rgba(216, 231, 210, ${this.flash * 0.2})`;
+        context.fillStyle = `rgba(216, 231, 210, ${this.flash * (this.reducedMotion ? 0 : 0.2)})`;
         context.fillRect(0, 0, this.width, this.height);
         const awake = activeSiteCount(state);
         context.fillStyle = `rgba(75, 234, 200, ${awake * 0.007})`;

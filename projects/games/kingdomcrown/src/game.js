@@ -22,6 +22,8 @@ const ui = Object.freeze({
     hud: requireElement("hud"),
     menuStatus: requireElement("menu-status"),
     pauseButton: requireElement("pause-button"),
+    resumeButton: requireElement("resume-button"),
+    closeHelpButton: requireElement("close-help-button"),
     dread: requireElement("dread-value"),
     purse: requireElement("purse-coin"),
     veil: requireElement("veil-value"),
@@ -29,6 +31,7 @@ const ui = Object.freeze({
     stamina: requireElement("stamina-value"),
     staminaMeter: requireElement("stamina-meter"),
     heart: requireElement("heart-value"),
+    heartReadout: requireElement("heart-value").parentElement,
     broods: requireElement("brood-value"),
     wave: requireElement("wave-value"),
     acolytes: requireElement("acolyte-value"),
@@ -67,10 +70,10 @@ function bindControls() {
     requireElement("start-button").addEventListener("click", startGame);
     requireElement("restart-button").addEventListener("click", restartCurrentGame);
     ui.pauseButton.addEventListener("click", changePause);
-    requireElement("resume-button").addEventListener("click", changePause);
+    ui.resumeButton.addEventListener("click", changePause);
     requireElement("help-button").addEventListener("click", openHelp);
     requireElement("pause-help-button").addEventListener("click", openHelp);
-    requireElement("close-help-button").addEventListener("click", closeHelp);
+    ui.closeHelpButton.addEventListener("click", closeHelp);
     requireElement("sound-button").addEventListener("click", () => sound.toggle());
     bindPress(canvas, pressWorld);
     bindPress(ui.interaction, (event) => {
@@ -268,6 +271,7 @@ function changePause() {
     togglePause(state);
     if (state.status === "paused") {
         ui.pauseOverlay.classList.remove("is-hidden");
+        ui.resumeButton.focus({ preventScroll: true });
     } else {
         ui.pauseOverlay.classList.add("is-hidden");
         lastFrame = performance.now();
@@ -280,6 +284,7 @@ function openHelp() {
     helpReturnStatus = state.status;
     state.status = state.status === "playing" ? "paused" : state.status;
     ui.helpOverlay.classList.remove("is-hidden");
+    ui.closeHelpButton.focus({ preventScroll: true });
 }
 
 function closeHelp() {
@@ -288,6 +293,7 @@ function closeHelp() {
     state.status = helpReturnStatus;
     if (state.status === "paused") {
         ui.pauseOverlay.classList.remove("is-hidden");
+        ui.resumeButton.focus({ preventScroll: true });
     } else {
         ui.pauseOverlay.classList.add("is-hidden");
         lastFrame = performance.now();
@@ -320,6 +326,7 @@ function animationFrame(now) {
     stepGame(state, input, elapsed);
     renderer.consumeEvents(state.events);
     sound.consumeEvents(state.events);
+    sound.setAmbience(state.status === "playing", state.waveWarning || state.ritualStarted || state.waveTimer === null);
     if (wasAbleToPlay && !canPlay()) {
         clearInput();
     } else if (canPlay()) {
@@ -329,53 +336,76 @@ function animationFrame(now) {
         controls.finishFrame();
     }
     const purse = state.purchase === null ? null : ui.purse.getBoundingClientRect();
-    renderer.render(state, elapsed, purse === null ? null : { x: purse.x + purse.width / 2, y: purse.y + purse.height / 2 });
-    updateUi();
+    const action = visibleAction();
+    renderer.render(state, elapsed, purse === null ? null : { x: purse.x + purse.width / 2, y: purse.y + purse.height / 2 }, action);
+    updateUi(action);
     requestAnimationFrame(animationFrame);
 }
 
-function updateUi() {
+function updateUi(action = null) {
     const player = state.player;
     const workforce = workforceCounts(state);
-    ui.dread.textContent = String(state.dread);
-    ui.veil.textContent = String(Math.ceil(player.veil));
-    ui.stamina.textContent = String(Math.ceil(player.stamina));
-    ui.heart.textContent = String(Math.ceil(state.heart.hp));
+    setText(ui.dread, String(state.dread));
+    setText(ui.veil, String(Math.ceil(player.veil)));
+    setText(ui.stamina, String(Math.ceil(player.stamina)));
+    setText(ui.heart, String(Math.ceil(state.heart.hp)));
+    ui.heartReadout.hidden = state.heart.hp >= state.heart.maxHp;
     ui.veilMeter.style.transform = `scaleX(${ratio(player.veil, player.maxVeil)})`;
     ui.staminaMeter.style.transform = `scaleX(${ratio(player.stamina, player.maxStamina)})`;
     ui.staminaMeter.classList.toggle("is-exhausted", player.exhausted);
-    ui.broods.textContent = `${activeSiteCount(state)} / ${state.sites.length}`;
-    ui.wave.textContent = state.ritualStarted
-        ? state.siegeReserveTimer === null ? `${state.humans.length} left` : `Reserve · ${Math.ceil(state.siegeReserveTimer)}s`
-        : `${assaultDirection(state.wave + 1)} · ${Math.max(0, Math.ceil(state.waveTimer))}s`;
-    ui.wave.classList.toggle("raid-warning", state.waveWarning || state.ritualStarted);
-    ui.acolytes.textContent = `${workforce.free} free · ${workforce.staffed} working`;
-    ui.objective.textContent = objectiveText();
+    setText(ui.broods, `${activeSiteCount(state)} / ${state.sites.length}`);
+    setText(ui.wave, raidReadout());
+    ui.wave.classList.toggle("raid-warning", state.waveWarning || state.ritualStarted || state.waveTimer === null);
+    setText(ui.acolytes, `${workforce.free} free · ${workforce.staffed} working`);
+    setText(ui.objective, objectiveText());
     updateNotice();
-    updateInteraction();
+    updateInteraction(action);
     updateOverlays();
+}
+
+function setText(element, value) {
+    if (element.textContent !== value) {
+        element.textContent = value;
+    }
+}
+
+function raidReadout() {
+    if (state.ritualStarted) {
+        return state.siegeReserveTimer === null ? `Siege · ${state.humans.length} left` : `Reserve · ${Math.ceil(state.siegeReserveTimer)}s`;
+    } else if (state.waveTimer === null) {
+        return `${assaultDirection(state.wave)} · ${state.humans.length} left`;
+    } else {
+        const phase = state.waveWarning ? assaultDirection(state.wave + 1) : "Quiet";
+        return `${phase} · ${Math.ceil(state.waveTimer)}s`;
+    }
 }
 
 function updateNotice() {
     const visible = state.notice.ttl > 0 && state.notice.text.length > 0;
     if (visible) {
-        ui.notice.textContent = state.notice.text;
+        setText(ui.notice, state.notice.text);
         ui.notice.classList.remove("is-hidden");
     } else {
         ui.notice.classList.add("is-hidden");
     }
 }
 
-function updateInteraction() {
-    const interaction = availableAction();
+function visibleAction() {
+    return state.purchase === null && Math.abs(state.player.vx) > 120 ? null : availableAction();
+}
+
+function updateInteraction(interaction) {
     if (interaction === null) {
         ui.interaction.classList.add("is-hidden");
     } else {
-        ui.interactionLabel.textContent = interaction.label;
+        const point = renderer.landmarkPosition(state, interaction);
+        ui.interaction.style.setProperty("--target-x", `${point.x}%`);
+        ui.interaction.style.setProperty("--trail-y", `min(${point.y}% + 14px, 100% - 82px)`);
+        setText(ui.interactionLabel, interaction.label);
         const coins = state.purchase?.targetId === interaction.targetId ? state.purchase.coins : [];
         const arrived = coins.filter((time) => state.time >= time + COIN_FLIGHT_TIME).length;
-        ui.interactionCost.textContent = coins.length === 0
-            ? `${interaction.cost} Dread` : `${arrived} / ${interaction.cost}`;
+        setText(ui.interactionCost, coins.length === 0 ? String(interaction.cost) : `${arrived}/${interaction.cost}`);
+        ui.interactionCost.setAttribute("aria-label", coins.length === 0 ? `${interaction.cost} Dread` : `${arrived} of ${interaction.cost} Dread paid`);
         ui.interaction.title = `Tap for one coin. Hold to keep paying. ${interaction.detail}`;
         ui.interaction.classList.toggle("cannot-afford", state.dread + coins.length < interaction.cost);
         ui.interaction.classList.remove("is-hidden");
@@ -406,17 +436,23 @@ function updateOverlays() {
 }
 
 function showEnd(title, message, buttonLabel) {
+    const opening = ui.endOverlay.classList.contains("is-hidden");
     ui.endOverlay.dataset.outcome = state.status;
-    ui.endTitle.textContent = title;
-    ui.endMessage.textContent = message;
-    ui.restartButton.textContent = buttonLabel;
+    setText(ui.endTitle, title);
+    setText(ui.endMessage, message);
+    setText(ui.restartButton, buttonLabel);
     ui.endOverlay.classList.remove("is-hidden");
+    if (opening) {
+        ui.restartButton.focus({ preventScroll: true });
+    }
 }
 
 function objectiveText() {
     const dormant = state.sites.length - activeSiteCount(state);
     if (state.ritualStarted) {
         return "Defend the Heart until every crusader falls";
+    } else if (dormant === state.sites.length) {
+        return "Wake a standing stone near the Heart";
     } else if (dormant > 0) {
         return `Awaken ${dormant} remaining Brood${dormant === 1 ? "" : "s"}`;
     } else {
