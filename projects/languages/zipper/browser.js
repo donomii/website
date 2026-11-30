@@ -1,4 +1,4 @@
-import { DEFAULTS, requireValue } from "./types.js?v=20261004-2";
+import { DEFAULTS, requireValue } from "./types.js?v=20261031-1";
 
 /** Owns a fresh, isolated page and one private message channel per reset. */
 export class BrowserBridge {
@@ -20,7 +20,7 @@ export class BrowserBridge {
     const frame = document.createElement("iframe");
     frame.title = "Live page controlled by your Zipper program";
     frame.setAttribute("sandbox", "allow-scripts");
-    frame.src = new URL("./preview.html?v=20261004-2", import.meta.url).href;
+    frame.src = new URL("./preview.html?v=20261031-1", import.meta.url).href;
     frame.addEventListener("load", () => this.connect(frame), { once: true });
     this.frame = frame;
     this.container.replaceChildren(frame);

@@ -1,5 +1,5 @@
-import { requireValue } from "./types.js?v=20261004-2";
-import { callAt, groupEnd, parseString, stringEnd } from "./syntax.js?v=20261004-2";
+import { requireValue } from "./types.js?v=20261031-1";
+import { callAt, groupEnd, parseString, stringEnd } from "./syntax.js?v=20261031-1";
 
 /** @typedef {import("./types.js").HostValue} HostValue */
 
@@ -32,7 +32,7 @@ export function valueText(result) {
   } else {
     requireValue(result.kind === "literal" && (result.value === null ||
       ["string", "number", "boolean", "undefined"].includes(typeof result.value)), "Browser host returned an invalid literal.");
-    return typeof result.value === "string" ? JSON.stringify(result.value) : String(result.value);
+    return typeof result.value === "string" ? JSON.stringify(result.value) : Object.is(result.value, -0) ? "-0" : String(result.value);
   }
 }
 

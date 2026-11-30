@@ -1,4 +1,4 @@
-import { CURSOR, DEFAULTS, requireValue } from "./types.js?v=20261004-2";
+import { CURSOR, DEFAULTS, requireValue } from "./types.js?v=20261031-1";
 
 /** @typedef {import("./types.js").Call} Call */
 const identifier = /^[\p{L}_][\p{L}\p{N}_-]*(?:\.[\p{L}_][\p{L}\p{N}_-]*)*/u;
@@ -162,6 +162,214 @@ export function definitionsBefore(tape, before) {
   return nearest;
 }
 
+const identifierAt = /[\p{L}_][\p{L}\p{N}_-]*(?:\.[\p{L}_][\p{L}\p{N}_-]*)*/uy;
+
+/** The characters of the \s class, by UTF-16 code unit. */
+export function isSpace(code) {
+  if (code < 128) {
+    return code === 32 || (code >= 9 && code <= 13);
+  } else {
+    return code === 0xa0 || code === 0x1680 || (code >= 0x2000 && code <= 0x200a) || code === 0x2028 ||
+      code === 0x2029 || code === 0x202f || code === 0x205f || code === 0x3000 || code === 0xfeff;
+  }
+}
+
+export function skipSpace(text, at) {
+  while (at < text.length && isSpace(text.charCodeAt(at))) {
+    at += 1;
+  }
+  return at;
+}
+
+/** End of the identifier starting at `at`, or `at` when none starts there. */
+export function identifierEnd(text, at) {
+  if (at >= text.length) {
+    return at;
+  }
+  const code = text.charCodeAt(at);
+  if (code < 128) {
+    if (!(code === 95 || (code >= 97 && code <= 122) || (code >= 65 && code <= 90))) {
+      return at;
+    }
+  } else if (code >= 0xdc00 && code <= 0xdfff && at > 0) {
+    const before = text.charCodeAt(at - 1);
+    if (before >= 0xd800 && before <= 0xdbff) {
+      return at;
+    }
+  }
+  identifierAt.lastIndex = at;
+  return identifierAt.test(text) ? identifierAt.lastIndex : at;
+}
+
+const plainIdentifierAt = /[\p{L}_][\p{L}\p{N}_-]*/uy;
+
+/** A keyed argument, "name: expression": its name and where its expression starts, or null. */
+export function keyed(arg) {
+  const start = skipSpace(arg, 0);
+  plainIdentifierAt.lastIndex = start;
+  if (!plainIdentifierAt.test(arg)) {
+    return null;
+  }
+  const end = plainIdentifierAt.lastIndex;
+  const colon = skipSpace(arg, end);
+  return arg[colon] === ":" ? { name: arg.slice(start, end), expression: colon + 1 } : null;
+}
+
+/** Rejects keyed arguments given to a function that is not a definition. */
+export function rejectKeyed(name, args) {
+  for (const arg of args) {
+    const key = keyed(arg);
+    requireValue(key === null, `Keyed argument ${key?.name}: ${name} takes positional arguments only; definitions and host functions with named parameters take keyed ones.`);
+  }
+}
+
+/** The argument text for each parameter: positional arguments in order, then keyed arguments by parameter name. */
+export function bindArguments(name, params, args) {
+  const bound = params.map(() => "");
+  const given = params.map(() => false);
+  let anyKeyed = false;
+  args.forEach((arg, index) => {
+    const key = keyed(arg);
+    if (key === null) {
+      requireValue(!anyKeyed, `Positional arguments must come before keyed arguments in ${name}(...).`);
+      requireValue(index < params.length, `${name} expects ${params.length} argument(s), received ${args.length}.`);
+      bound[index] = arg;
+      given[index] = true;
+      return;
+    }
+    anyKeyed = true;
+    const at = params.indexOf(key.name);
+    requireValue(at >= 0, `${name} has no parameter named ${key.name}.`);
+    requireValue(!given[at], `${name} receives ${key.name} more than once.`);
+    const expression = arg.slice(key.expression);
+    requireValue(expression.trim() !== "", `Keyed argument ${key.name}: needs an expression.`);
+    bound[at] = expression;
+    given[at] = true;
+  });
+  const missing = given.indexOf(false);
+  requireValue(missing < 0 || anyKeyed, `${name} expects ${params.length} argument(s), received ${args.length}.`);
+  requireValue(missing < 0, `${name} needs a value for ${params[missing]}.`);
+  return bound;
+}
+
+/** A call name and its opening parenthesis; the arguments are not parsed. */
+export function headAt(text, start) {
+  const nameEnd = identifierEnd(text, start);
+  if (nameEnd === start) {
+    return null;
+  }
+  const open = skipSpace(text, nameEnd);
+  return open < text.length && text.charCodeAt(open) === 40 ? { name: text.slice(start, nameEnd), start, open } : null;
+}
+
+/** The call whose head is given, with all of its arguments. */
+export function callFromHead(text, head) {
+  const end = groupEnd(text, head.open);
+  return { name: head.name, args: splitArgs(text.slice(head.open + 1, end - 1)), start: head.start, end };
+}
+
+/** Index of the comma or parenthesis that ends the argument starting at `at`. */
+export function argEnd(text, at) {
+  while (at < text.length) {
+    const code = text.charCodeAt(at);
+    if (code === 34) {
+      at = stringEnd(text, at);
+    } else if (code === 40 || code === 123) {
+      at = groupEnd(text, at);
+    } else if (code === 44 || code === 41) {
+      return at;
+    } else {
+      requireValue(code !== 125, "Unexpected } in argument list.");
+      at += 1;
+    }
+  }
+  throw new Error("Unclosed argument list; expected ).");
+}
+
+/**
+ * The first call head starting in [from, until). Strings, quoted blocks and, unless
+ * includeDefinitions, def records are skipped. When bounded, the scan stops at the first
+ * unmatched closing bracket. `depth` counts unquoted brackets opened before `from`;
+ * the depth at the head is returned in its `depth` field.
+ */
+export function nextHead(text, from, until, depth, includeDefinitions, bounded) {
+  let at = from;
+  while (at < until) {
+    const code = text.charCodeAt(at);
+    if (code === 34) {
+      at = stringEnd(text, at);
+    } else if (code === 40 || code === 123) {
+      depth += 1;
+      at += 1;
+    } else if (code === 41 || code === 125) {
+      if (bounded && depth === 0) {
+        return null;
+      }
+      depth -= 1;
+      at += 1;
+    } else if ((code === 113 && text.charCodeAt(at + 1) === 123) || (code === 101 && text.startsWith("env{", at))) {
+      at = groupEnd(text, text.indexOf("{", at));
+    } else {
+      const end = identifierEnd(text, at);
+      const head = end === at ? null : headAt(text, at);
+      if (head === null) {
+        at = end === at ? at + 1 : end;
+      } else if (includeDefinitions || head.name !== "def") {
+        head.depth = depth;
+        return head;
+      } else {
+        at = groupEnd(text, head.open);
+      }
+    }
+  }
+  return null;
+}
+
+/** A def record, parsed only when a call needs its arguments. */
+export class Definition {
+  constructor(key, text) {
+    this.key = key;
+    this.text = text;
+    this.call = null;
+  }
+
+  get name() { return "def"; }
+  get args() { return this.parsed().args; }
+  get start() { return 0; }
+  get end() { return this.text.length; }
+
+  parsed() {
+    this.call ??= callAt(this.text, 0);
+    return this.call;
+  }
+}
+
+/** The def records starting in [from, before), in tape order. */
+export function definitionsIn(text, from, before) {
+  const found = [];
+  let at = from;
+  for (let head = nextHead(text, at, before, 0, true, false); head !== null; head = nextHead(text, at, before, 0, true, false)) {
+    at = groupEnd(text, head.open);
+    if (head.name === "def") {
+      const name = text.slice(head.open + 1, argEnd(text, head.open + 1)).trim();
+      requireValue(validName(name), "Invalid def record; expected a function name.");
+      found.push(new Definition(name, text.slice(head.start, at)));
+    }
+  }
+  return found;
+}
+
+/** The nearest record for each name, nearest first. */
+export function environmentOf(found) {
+  const nearest = new Map();
+  for (let index = found.length - 1; index >= 0; index -= 1) {
+    if (!nearest.has(found[index].key)) {
+      nearest.set(found[index].key, found[index]);
+    }
+  }
+  return nearest;
+}
+
 export function environmentDefinitions(source) {
   const inner = blockContent(source, "env");
   const definitions = [];
@@ -239,6 +447,7 @@ export function validateTape(source, requireCursor = false) {
   requireValue(markers <= 1 && (!requireCursor || markers === 1),
     requireCursor ? "The edited tape must contain exactly one ▮ cursor." : "A program may contain at most one ▮ cursor.");
   const tape = markers === 0 ? CURSOR + source : source;
+  requireValue(tape.length <= DEFAULTS.maxTapeLength, `Tape exceeds ${DEFAULTS.maxTapeLength} characters, including its cursor.`);
   const activeCursor = cursorPosition(tape);
   let position = 0;
   while (position < tape.length) {
@@ -257,4 +466,21 @@ export function validateTape(source, requireCursor = false) {
   }
   validateCalls(tape);
   return tape;
+}
+
+/** Names referenced by code, including delayed bodies, excluding strings. */
+export function referencedNames(source) {
+  const names = new Set();
+  let position = 0;
+  while (position < source.length) {
+    if (source[position] === '"') { position = stringEnd(source, position); continue; }
+    const match = source.slice(position).match(identifier);
+    if (match) {
+      let next = position + match[0].length;
+      while (/\s/u.test(source[next] ?? "") && next < source.length) next++;
+      if (source[next] === "(") names.add(match[0]);
+      position += match[0].length;
+    } else position++;
+  }
+  return names;
 }

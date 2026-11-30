@@ -1,14 +1,9 @@
 <header class="zl-header">
-  <div class="zl-brand"><span class="zl-logo" aria-hidden="true">Z</span><span>zipper<span class="zl-brand-note"> / a language you can watch</span></span><span class="zl-local"><span aria-hidden="true">●</span> Runs in your browser</span></div>
-  <div class="zl-intro"><div><p class="zl-eyebrow">SMALL PROGRAMS, NOTHING HIDDEN</p><h2>One tape.<br>Every little step.</h2></div><p>Write a program. Pull it apart one call at a time.<br>Then let it reach out and change the web.</p></div>
-  <div class="zl-tape-strip" aria-hidden="true"><span>seq(</span><span>emit("Hello")</span><span class="zl-strip-cursor">▮</span><span>Math.round(3.7)</span><span>)</span><span class="zl-strip-caption">code becomes the next piece of code →</span></div>
+  <div class="zl-brand"><span class="zl-logo" aria-hidden="true">Z</span><h1>Zipper</h1><span class="zl-brand-note">Programming playground</span></div>
+  <div class="zl-header-actions"><a href="workspace.html" class="zl-workspace-link">Shared workspace ↗</a><span class="zl-local"><span aria-hidden="true">●</span> Local execution</span><button id="zl-help-toggle" type="button" aria-controls="zl-guide" aria-expanded="false">Language guide <span aria-hidden="true">↗</span></button></div>
 </header>
 
 <section class="zl-workbench" aria-label="Program controls">
-  <div class="zl-example-row">
-    <div class="zl-example-picker"><label for="zl-example">START WITH AN EXAMPLE</label><div><select id="zl-example" aria-describedby="zl-example-help"></select><button id="zl-load" type="button" title="Replace the editor with the selected example and reset the live page">Load example <span aria-hidden="true">↗</span></button></div></div>
-    <p id="zl-example-help">Choose an example, then Load example to replace the editor and reset the page.</p>
-  </div>
   <div class="zl-controls">
     <div class="zl-actions">
       <button id="zl-run" class="zl-primary" type="button" aria-describedby="zl-controls-help"><span aria-hidden="true">▶</span> Run</button>
@@ -17,44 +12,50 @@
       <button id="zl-reset" class="zl-quiet" type="button" aria-describedby="zl-controls-help">Reset</button>
     </div>
     <div class="zl-settings">
-      <label>Step delay <select id="zl-delay" title="Time between rewrites during Run; Step always performs one rewrite"><option value="80">80 ms</option><option value="350" selected>350 ms</option><option value="800">800 ms</option></select></label>
+      <label>Interpreter <select id="zl-engine" aria-describedby="zl-engine-help"><option value="javascript">JavaScript</option><option value="go">Go · WebAssembly</option></select></label>
+      <label>Playback <select id="zl-delay" title="Time between rewrites during Run; Step always performs one rewrite"><option value="0">Instant</option><option value="80" selected>Fast · 80 ms</option><option value="350">Steady · 350 ms</option><option value="800">Slow · 800 ms</option></select></label>
       <label>Step limit <input id="zl-limit" type="number" value="500" min="1" max="10000" step="1" title="Pause after this many rewrites. Increase the limit to continue a paused program."></label>
     </div>
   </div>
-  <p id="zl-controls-help" class="zl-help">Run plays; Step rewrites one call; Back undoes a language step. Reset restarts your code and the live page. Browser effects cannot be rewound. Step delay sets the pace; the limit pauses long programs.</p>
+  <p id="zl-controls-help" class="zl-help">Step follows one rewrite. Back undoes pure steps. Reset restarts the program and live page.</p>
+  <p id="zl-engine-help" class="zl-engine-help">JavaScript interpreter · runs locally in this browser. Switching interpreters restarts your program and page.</p>
   <div class="zl-status-row" role="status" aria-live="polite"><span id="zl-status" class="zl-status">Ready</span><span id="zl-step-count" title="Number of completed tape rewrites">0 rewrites</span><span id="zl-message">Ready to begin.</span></div>
 </section>
 
 <div class="zl-grid">
   <section class="zl-panel zl-editor-panel" aria-labelledby="zl-editor-title">
-    <header class="zl-panel-header"><h3 id="zl-editor-title"><span class="zl-section-number">01</span> Your program</h3><button id="zl-download" class="zl-text-button" type="button" title="Download the editor contents as a .piz text file">Save .piz <span aria-hidden="true">↓</span></button></header>
-    <p class="zl-panel-help">Edit the code. Run or Step starts edited code from the beginning.</p>
-    <div class="zl-code-editor"><pre id="zl-lines" aria-hidden="true">1</pre><textarea id="zl-source" aria-label="Zipper program source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+    <header class="zl-panel-header"><h3 id="zl-editor-title"> Program <span class="zl-file-name">program.piz</span></h3><button id="zl-download" class="zl-text-button" type="button" title="Download the editor contents as a .piz text file">Save <span aria-hidden="true">↓</span></button></header>
+    <div class="zl-example-row">
+      <label for="zl-example">Examples</label><select id="zl-example" aria-describedby="zl-example-help"></select><button id="zl-load" type="button" title="Replace the editor with the selected example and reset the live page">Load</button>
+      <span id="zl-example-help" class="zl-sr-only">Load replaces your code and resets the live page.</span>
+    </div>
+    <span id="zl-editor-keys" class="zl-sr-only">Tab inserts two spaces. Shift plus Tab leaves the editor. Control or Command plus Enter runs the program.</span>
+    <div class="zl-code-editor"><pre id="zl-lines" aria-hidden="true">1</pre><textarea id="zl-source" aria-label="Zipper program source" aria-describedby="zl-editor-keys" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
     <div class="zl-editor-footer"><span id="zl-example-description">Hello, browser</span><span>Ctrl / ⌘ + Enter to run</span></div>
   </section>
   <section class="zl-panel zl-tape-panel" aria-labelledby="zl-tape-title">
-    <header class="zl-panel-header"><h3 id="zl-tape-title"><span class="zl-section-number">02</span> The live tape</h3><button id="zl-edit-tape" class="zl-text-button" type="button" title="Edit the current program state, keeping one ▮ cursor, then apply it to continue">Edit tape</button></header>
+    <header class="zl-panel-header"><h3 id="zl-tape-title"> Evaluation tape</h3><button id="zl-edit-tape" class="zl-text-button" type="button" title="Edit the current program state, keeping one ▮ cursor, then apply it to continue">Edit tape</button></header>
     <p class="zl-panel-help"><span class="zl-legend-cursor">▮</span> is the cursor. <span class="zl-legend-call">Highlighted text</span> is the next call.</p>
     <pre id="zl-tape" class="zl-tape" tabindex="0" aria-label="Current tape with the next call highlighted"></pre>
     <div id="zl-tape-editor" class="zl-tape-editor" hidden><label for="zl-tape-source">Keep exactly one ▮ cursor. Edits keep the current output and page.</label><textarea id="zl-tape-source" spellcheck="false" aria-label="Edit the current tape"></textarea><div><button id="zl-apply-tape" type="button">Apply tape</button><button id="zl-cancel-tape" type="button">Cancel edit</button></div></div>
-    <div class="zl-tape-footer"><span id="zl-next">Next: seq(…)</span><span>Everything the evaluator knows.</span></div>
+    <div class="zl-tape-footer"><span id="zl-next">Next: seq(…)</span><span>Current program state</span></div>
   </section>
   <section class="zl-panel zl-output-panel" aria-labelledby="zl-output-title">
-    <header class="zl-panel-header"><h3 id="zl-output-title"><span class="zl-section-number">03</span> Output</h3><span id="zl-output-count" class="zl-meta" title="Characters printed by emit or returned by JavaScript">0 characters</span></header>
+    <header class="zl-panel-header"><h3 id="zl-output-title"> Output</h3><span id="zl-output-count" class="zl-meta" title="Characters printed by emit">0 characters</span></header>
     <p class="zl-panel-help"><code>emit(value)</code> prints here. Use <code>emit(Math.round(3.7))</code> to print a browser result.</p>
     <pre id="zl-output" class="zl-output" tabindex="0" aria-label="Program output"></pre>
     <details class="zl-console"><summary>Browser console <span id="zl-console-count">0 messages</span></summary><p class="zl-help"><code>console.log(…)</code> in your Zipper program appears here.</p><pre id="zl-console" aria-label="Browser console messages"></pre></details>
   </section>
   <section class="zl-panel zl-preview-panel" aria-labelledby="zl-preview-title">
-    <header class="zl-panel-header"><h3 id="zl-preview-title"><span class="zl-section-number">04</span> The live page</h3><span class="zl-preview-badge">YOURS TO CHANGE</span></header>
+    <header class="zl-panel-header"><h3 id="zl-preview-title"> The live page</h3><span class="zl-preview-badge">Isolated browser</span></header>
     <p class="zl-panel-help">Unresolved calls run in this page. Try <code>document.querySelector("#heading")</code>.</p>
     <div id="zl-preview" class="zl-preview"></div>
     <p class="zl-preview-footer">Try <code>#heading</code>, <code>#message</code>, <code>#card</code> or <code>#drawing</code>. Reset creates a fresh page.</p>
   </section>
 </div>
 
-<details class="zl-guide">
-  <summary><span>Little language. Real browser.</span><span class="zl-meta">Syntax &amp; JavaScript guide <span aria-hidden="true">+</span></span></summary>
+<details class="zl-guide" id="zl-guide">
+  <summary><span>Language guide</span><span class="zl-meta">Syntax, examples &amp; browser calls <span aria-hidden="true">+</span></span></summary>
   <div class="zl-guide-grid">
     <div><h3>Zipper does the work</h3><p><code>seq(a, b)</code> runs in order. <code>emit(value)</code> prints a value. <code>define(name, x, q{…})</code> saves a body; <code>x()</code> evaluates its delayed argument each time it is used.</p><p>Zipper resolves its own definitions first. An unresolved function name passes through to the live page's JavaScript. Nested arguments run left to right, one rewrite at a time. Numbers, strings, booleans, <code>null</code> and <code>undefined</code> are values.</p></div>
     <div><h3>Use browser functions directly</h3><pre>emit(Math.round(3.7))
@@ -65,4 +66,4 @@ call(document.querySelector("#items"),
     <div><h3>Follow every value</h3><p>Calls such as <code>fetch(url)</code> are awaited automatically. Use <code>call(fetch(url), "json")</code> to read a JSON response. Browser objects appear as <code>ref{1}</code> on the tape and keep their identity between calls. Internal <code>value(q{…})</code> tapes evaluate a Zipper function used as an argument and return its last value.</p><p>Only <code>emit</code> prints to Output. Browser calls change the live page and can write to Browser console. Back restores up to 100 language steps but stops at browser effects. Reset clears references and creates a fresh page. Async calls time out after 10 seconds.</p><p>The live page is a sandbox with its own document. Fetch follows browser CORS rules with an opaque origin; external servers must allow that origin or <code>*</code>. Programs run only when you press Run or Step. Save .piz keeps a copy of your source.</p></div>
   </div>
 </details>
-<footer class="zl-footer"><span>ZIPPER / TEXT IN MOTION</span><a href="zipper.js" download>JavaScript interpreter <span aria-hidden="true">↗</span></a></footer>
+<footer class="zl-footer"><span>Zipper · a language you can watch</span><a href="zipper.js" download>Interpreter source <span aria-hidden="true">↗</span></a></footer>

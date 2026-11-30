@@ -119,16 +119,18 @@
 			<h1>Zipper</h1>
 			</header>
 			<div class="summary">
-<p>Zipper is a small text-replacement programming language.  It works the way people think an interpreter works.  I evaluates code, and replaces the code with the result.</p>
-<p>Its complete program state is one string, the interpreter scans to the right of a visible cursor (<code>▮</code>), finds the next reducible call, replaces it in place, and repeats.  The program text can be edited at any point, making it its own debugger.</p>
 </div>
 <div style="clear:both"></div>
 <div style="text-align: center; margin: 2em 0;"><span style="display: inline-block; width: 20%; border-top: 2px solid #333; position: relative;"><span style="position: absolute; top: -0.6em; left: 50%; transform: translateX(-50%); background: var(--bg-color, white); padding: 0 0.5em; font-size: 1.5em;">◆</span></span></div>
-<link rel="stylesheet" href="zipper/playground.css?v=20261004-2">
-<div id="zipper-playground" class="zipper-lab" aria-label="Zipper programming playground"><p>Loading the Zipper playground…</p></div>
-<script type="module" src="zipper/playground.js?v=20261004-2"></script>
+<link rel="stylesheet" href="zipper/ide.css?v=20261130-1">
+<div id="zipper-ide" aria-label="Zipper IDE"></div>
+<script type="module" src="zipper/ide.js?v=20261130-1"></script>
 <noscript>Enable JavaScript to use the editor and debugger.</noscript>
-<p><a href="zipper/index.html">Open the playground on its own</a>.</p>
+<p><a href="zipper/index.html">Open the IDE on its own</a>.</p>
+<details>
+<summary>About Zipper and browser calls</summary>
+<p>Zipper is a small text-replacement programming language.  It works the way people think an interpreter works.  It evaluates code, and replaces the code with the result.</p>
+<p>Its complete program state is one string, the interpreter scans to the right of a visible cursor (<code>▮</code>), finds the next reducible call, replaces it in place, and repeats.  The program text can be edited at any point, making it its own debugger.</p>
 <h3 id="browser-calls">Browser calls</h3>
 <p>Zipper looks up its own definitions first. Any unresolved function is called in the live page's JavaScript: <code>Math.round(...)</code>, <code>document.querySelector(...)</code>, <code>fetch(...)</code>, or another function supplied by the page. Arguments are evaluated left to right, one call per step. Promises are awaited automatically, and returned values can be passed to another call.</p>
 <pre><code class="language-text">seq(
@@ -140,7 +142,8 @@
 )
 </code></pre>
 <p><code>Reflect.get(object, &quot;property&quot;)</code> reads a property; <code>Reflect.set(object, &quot;property&quot;, value)</code> changes it. The live page supplies <code>call(object, &quot;method&quot;, args…)</code> for methods on returned objects, so <code>call(fetch(url), &quot;json&quot;)</code> fetches and decodes JSON. Browser objects keep their identity and appear as numbered references on the tape. Use <code>emit(...)</code> to print a result. CORS and browser permissions still apply.</p>
-<p><strong>Back</strong> restores language state and output, stopping at browser effects. <strong>Reset</strong> restarts the current source and creates a fresh live page. You can also edit the current tape and continue from its cursor. Programs run only when you press Run or Step; <strong>Save .piz</strong> downloads your source.</p>
+<p><strong>Back</strong>, <strong>Forward</strong>, and the timeline select recorded language states and output without repeating browser calls. The live page keeps its latest state. <strong>Edit tape</strong> creates a new execution branch; branching before an already executed browser effect is blocked. <strong>Reset</strong> restarts the source and creates a fresh live page, but cannot undo requests already sent. Programs execute only when you press Run or Forward; <strong>Save .piz</strong> downloads your source. Source drafts are saved locally in your browser.</p>
+<p>The IDE includes function breakpoints, scope inspection, watches, rewrite diffs, and Zipper examples for GCD, factorial, and summation. The deterministic <code>math.*</code> library and <code>eq</code> support algorithm execution and watches; other unresolved functions pass through to JavaScript.</p>
 <h3 id="the-language">The language</h3>
 <p>A Zipper program looks like nested function calls:</p>
 <pre><code class="language-text">▮seq(
@@ -173,7 +176,8 @@ Output: AB
 </code></pre>
 <p><code>seq</code> exposes one expression at a time, <code>emit</code> prints a string and leaves it quoted on the tape, and <code>define</code> replaces itself with a stored function definition. Bodies inside <code>q{...}</code> are delayed until called. Function arguments become zero-argument thunks, so they are evaluated only where the body asks for them; definitions capture the definitions already on the tape, which provides lexical closures.</p>
 <p>The cursor moves into each new code replacement, or past literal output. The live tape makes function expansion, argument substitution, output, and closure capture visible. This JavaScript version keeps printed strings and quoted blocks inert, validates malformed input, and restores captured definitions for zero-argument functions as well.</p>
-<p>The <a href="https://gitlab.com/donomii/racketprogs/-/tree/master/agentic/zipper">source and example program</a> are in the racketprogs repository.</p>
+<p>The <a href="https://github.com/donomii/zipper">source and example programs</a> are in the Zipper repository.</p>
+</details>
 
 			</article>
 			<div class="lightbox-overlay" id="lightbox">

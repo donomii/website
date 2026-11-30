@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zipper — shared workspace</title>
+  <meta name="description" content="Edit, inspect, and run one shared Zipper state with people and agents.">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="logo" aria-hidden="true">Z</span><h1>Zipper</h1><span class="subtitle">Shared workspace</span></div>
+    <div class="identity"><span id="connection" role="status">Connecting…</span><label>Your name <input id="actor" maxlength="100" aria-label="Your collaborator name"></label><a href="index.html">Playground ↗</a></div>
+  </header>
+  <main>
+    <div class="intro"><div><h2>One program. Every cursor in view.</h2><p>Open this address in another tab. People and agents share the same revision.</p></div><span id="revision" class="revision">Revision —</span></div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div class="workspace">
+      <aside class="jobs-panel" aria-label="Workspace jobs">
+        <div class="panel-heading"><h3>Jobs <span id="job-count">0</span></h3><button id="new-job" class="text-button">+ New</button></div>
+        <p class="hint">Each job has its own cursor.</p>
+        <nav id="jobs" aria-label="Select a job"></nav>
+        <button id="run-all" class="run-all">Run all jobs</button>
+        <p class="hint small">Independent jobs can progress while another waits for a command.</p>
+        <form id="job-form" hidden>
+          <label for="job-name">Job name</label><input id="job-name" required pattern="[a-zA-Z_][a-zA-Z0-9_-]{0,63}" placeholder="build">
+          <label for="job-source">Starting program</label><textarea id="job-source" spellcheck="false">emit("Hello from another cursor!\n")</textarea>
+          <div class="actions"><button type="submit" class="primary">Create</button><button id="cancel-new" type="button">Cancel</button></div>
+        </form>
+        <details class="help"><summary>How sharing works</summary><p>Apply publishes your draft. Separate edits merge; overlapping edits keep your draft and ask you to resolve it. A running job cannot be edited until cancelled.</p><p>Jobs share one versioned document. Their tapes, output, external calls, and history are available to every client.</p><p>This local server can run commands and read or write files as its owner. Only loopback clients are accepted.</p></details>
+      </aside>
+      <section class="program-panel panel" aria-labelledby="program-heading">
+        <div class="panel-heading"><h3 id="program-heading">main <span class="muted">/ current tape</span></h3><span id="job-status" class="badge">ready</span></div>
+        <div class="toolbar"><div class="actions"><button id="run" class="primary">▶ Run job</button><button id="step">↦ Step</button><button id="cancel">Stop</button></div><label class="limit">Step limit <input id="limit" type="number" min="1" max="10000" value="500"></label></div>
+        <p id="job-message" class="hint tape-hint">Waiting for shared state.</p>
+        <label for="tape" class="sr-only">Edit selected job tape</label>
+        <textarea id="tape" class="tape" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-describedby="tape-help" disabled></textarea>
+        <div class="editor-footer"><span id="draft-status">Shared tape</span><div class="actions"><button id="reload" class="text-button" disabled>Reload current</button><button id="apply" disabled>Apply edit</button></div></div>
+        <p id="tape-help" class="hint tape-help">Keep the ▮ cursor. Edit any part of the state, then Apply. Ctrl / ⌘ + Enter applies your edit.</p>
+        <details id="current-details" class="current-details" hidden><summary>The latest shared tape <span id="current-revision"></span></summary><pre id="current-tape" tabindex="0"></pre></details>
+      </section>
+      <section class="inspector" aria-label="Job results">
+        <section class="output-panel panel"><div class="panel-heading"><h3>Output</h3><span id="steps" class="muted">0 rewrites</span></div><pre id="output" tabindex="0" aria-label="Selected job output"></pre></section>
+        <section class="effects-panel panel"><div class="panel-heading"><h3>External calls</h3><span id="effect-count" class="muted">0</span></div><p class="hint">Arguments, results, and errors stay inspectable.</p><div id="effects"></div></section>
+      </section>
+    </div>
+    <details class="history"><summary>Shared activity <span id="last-activity">No changes yet</span></summary><ol id="events"></ol></details>
+    <footer><span>Local execution · revisioned state · live updates</span><a href="/api/state" target="_blank" rel="noopener">Inspect the whole state as JSON ↗</a></footer>
+  </main>
+  <noscript>Enable JavaScript to use the shared workspace.</noscript>
+  <script type="module" src="workspace.js"></script>
+</body>
+</html>

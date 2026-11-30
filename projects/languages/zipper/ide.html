@@ -1,0 +1,71 @@
+<header class="zi-toolbar">
+  <strong class="zi-brand">zipper <span>IDE</span></strong>
+  <button id="zi-open" type="button">Open</button><input id="zi-file" type="file" accept=".piz,.txt" hidden>
+  <button id="zi-save" type="button">Save .piz</button>
+  <label class="zi-example-label">Example <select id="zi-example" title="Choose a program, then press Load"></select></label>
+  <button id="zi-load" type="button">Load</button>
+  <span class="zi-divider"></span>
+  <button id="zi-run" class="zi-primary" type="button" title="Run or pause at a breakpoint · F5">Run</button>
+  <button id="zi-back" type="button" title="Previous recorded state · Shift+F10">Back</button>
+  <button id="zi-step" type="button" title="Next recorded state, or execute one new rewrite · F10">Forward</button>
+  <button id="zi-reset" type="button" title="Start this source again and reset browser state">Reset</button>
+  <span id="zi-status" role="status" title="Execution status">Ready</span>
+</header>
+<div class="zi-timebar">
+  <button id="zi-first" type="button" title="Earliest retained state">First</button>
+  <input id="zi-timeline" type="range" min="0" max="0" value="0" aria-label="Recorded execution position" title="Scrub recorded states without executing code">
+  <button id="zi-latest" type="button" title="Most recent recorded state">Latest</button>
+  <output id="zi-position" title="Selected record and latest record">0 / 0</output>
+  <span id="zi-branch" title="Tape edits create a new branch from the selected state">Branch 0</span>
+</div>
+<div class="zi-main">
+  <section class="zi-source-pane">
+    <header class="zi-pane-head"><label>Source <input id="zi-filename" value="gcd.piz" aria-label="Program filename"></label><span id="zi-draft" title="Source draft is kept only in this browser">Local draft</span></header>
+    <div class="zi-editor">
+      <pre id="zi-lines" aria-hidden="true"></pre>
+      <div class="zi-edit-surface"><pre id="zi-highlight" aria-hidden="true"></pre><textarea id="zi-source" aria-label="Zipper source code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+    </div>
+    <footer class="zi-pane-foot"><span id="zi-caret" title="Editor line and column">Ln 1, Col 1</span><button id="zi-find" type="button">Find</button><input id="zi-search" aria-label="Find in source" placeholder="Find in source" hidden><button id="zi-find-next" type="button" hidden>Next match</button></footer>
+  </section>
+  <section class="zi-tape-pane">
+    <header class="zi-pane-head"><strong>Execution tape</strong><button id="zi-follow" type="button" title="Scroll to the next call">Next call</button><button id="zi-edit" type="button" title="Edit this recorded state and create a new execution branch">Edit tape</button></header>
+    <pre id="zi-tape" tabindex="0" aria-label="Selected execution tape"></pre>
+    <div id="zi-tape-editor" hidden><textarea id="zi-tape-source" spellcheck="false" aria-label="Edit recorded tape"></textarea><div><button id="zi-apply" type="button">Apply &amp; branch</button><button id="zi-cancel" type="button">Cancel</button><span>Keep one ▮ cursor.</span></div></div>
+    <footer class="zi-pane-foot"><span id="zi-next" title="Highlighted call that would execute next">Next</span><span id="zi-count" title="Number of completed rewrites in this state">0 rewrites</span></footer>
+  </section>
+  <aside class="zi-inspector">
+    <details open><summary>Scope <span id="zi-binding-count" title="Active definitions visible to the next call">0</span></summary><div id="zi-bindings" aria-label="Active bindings"></div></details>
+    <details open><summary>Watches</summary><form id="zi-watch-form"><input id="zi-watch-input" aria-label="Watch expression" placeholder="n() or math.mul(n(), 2)" title="Evaluated in the selected scope, with browser calls disabled"><button type="submit">Add</button></form><div id="zi-watches"></div></details>
+    <details open><summary>Breakpoints</summary><label class="zi-field">Function names<input id="zi-breakpoints" placeholder="gcd, math.mod" title="Comma-separated names; Run pauses before matching calls"></label><div id="zi-breakpoint-list"></div></details>
+    <details><summary>Settings</summary>
+      <label class="zi-field">Playback delay<select id="zi-delay" title="Delay between rewrites during Run"><option value="0" selected>Full speed</option><option value="80">80 ms</option><option value="350">350 ms</option><option value="800">800 ms</option></select></label>
+      <label class="zi-field">Rewrite limit<input id="zi-limit" type="number" min="1" max="10000" value="500" title="Pause after this many rewrites; raise it to continue"></label>
+      <p>History retains up to 2,000 states or 16 MB. The First button moves to the earliest retained state. Watches have a separate 300-rewrite budget.</p>
+    </details>
+    <details><summary>Help &amp; shortcuts</summary>
+      <p>F5 runs or pauses. F10 moves forward; Shift+F10 moves back. Ctrl/⌘+S saves source. Ctrl/⌘+F finds text. Tab indents selected lines.</p>
+      <p>The source is your original program. The tape is the selected execution state; the highlighted call runs next. Scope shows its bindings. Click a binding to add a watch.</p>
+      <p>Run stops before function breakpoints. Forward always advances one record. Returning through history restores recorded results without calling JavaScript again.</p>
+      <p>Edit tape branches from the selected state and discards its later history. Branching before an executed browser effect is blocked: return to Latest or Reset.</p>
+      <p>The live page always shows the latest browser effects, even while viewing history. Reset cannot undo network requests already sent.</p>
+      <p>Use if(condition, q{yes}, q{no}) and let(name, value). The deterministic library provides eq and math.add/sub/mul/div/mod/lt/le/gt/ge/floor/text. Other unresolved functions pass through to the browser.</p>
+      <p><a id="zi-classic" href="classic.html">Classic playground &amp; Go engine</a></p>
+    </details>
+  </aside>
+</div>
+<section class="zi-bottom">
+  <div class="zi-history-pane"><header class="zi-pane-head"><strong>History</strong><span id="zi-retained" title="Number of retained recorded states">1 state</span></header><ol id="zi-history" aria-label="Execution history"></ol></div>
+  <div class="zi-results">
+    <div class="zi-tabs" role="tablist" aria-label="Debugger results">
+      <button id="zi-tab-output" type="button" role="tab" aria-selected="true" aria-controls="zi-panel-output" data-panel="output">Output</button>
+      <button id="zi-tab-change" type="button" role="tab" aria-selected="false" aria-controls="zi-panel-change" data-panel="change">Rewrite diff</button>
+      <button id="zi-tab-console" type="button" role="tab" aria-selected="false" aria-controls="zi-panel-console" data-panel="console">Console</button>
+      <button id="zi-tab-page" type="button" role="tab" aria-selected="false" aria-controls="zi-panel-page" data-panel="page">Live page</button>
+    </div>
+    <div id="zi-panel-output" role="tabpanel" aria-labelledby="zi-tab-output"><pre id="zi-output" aria-label="Recorded program output"></pre></div>
+    <div id="zi-panel-change" role="tabpanel" aria-labelledby="zi-tab-change" hidden><div class="zi-diff"><section><h4>Before</h4><pre id="zi-before"></pre></section><section><h4>After</h4><pre id="zi-after"></pre></section></div></div>
+    <div id="zi-panel-console" role="tabpanel" aria-labelledby="zi-tab-console" hidden><pre id="zi-console" aria-label="Recorded browser console"></pre></div>
+    <div id="zi-panel-page" role="tabpanel" aria-labelledby="zi-tab-page" hidden><span id="zi-live-state">Latest browser state · not rewound</span><div id="zi-preview"></div></div>
+  </div>
+</section>
+<footer class="zi-statusbar"><span id="zi-message" role="status" title="Details of the selected rewrite">Ready</span><span id="zi-mode" title="History navigation restores recorded state; fresh execution calls the interpreter">Current execution</span></footer>

@@ -1,11 +1,12 @@
-import { Zipper } from "./zipper.js?v=20261004-2";
-import { BrowserBridge } from "./browser.js?v=20261004-2";
-import { examples } from "./examples.js?v=20261004-2";
-import { DEFAULTS, requireValue } from "./types.js?v=20261004-2";
-import { elements, updateLines, updateView } from "./view.js?v=20261004-2";
+import { Zipper } from "./zipper.js?v=20261031-1";
+import { GoZipper } from "./go-zipper.js";
+import { BrowserBridge } from "./browser.js?v=20261031-1";
+import { examples } from "./examples.js?v=20261031-1";
+import { DEFAULTS, requireValue } from "./types.js?v=20261031-1";
+import { elements, updateLines, updateView } from "./view.js?v=20261031-1";
 
 async function mount(root) {
-  const response = await fetch(new URL("./playground.html?v=20261004-2", import.meta.url));
+  const response = await fetch(new URL("./playground.html?v=20261031-1", import.meta.url));
   requireValue(response.ok, `Could not load the editor: HTTP ${response.status}.`);
   root.innerHTML = await response.text();
   const ui = elements(root);
@@ -15,21 +16,22 @@ async function mount(root) {
     option.textContent = example.title;
     ui.example.append(option);
   }
-  root.querySelector(".zl-footer a").href = new URL("./zipper.js?v=20261004-2", import.meta.url).href;
+  const interpreterSource = root.querySelector(".zl-footer a");
+  interpreterSource.href = new URL("./zipper.js?v=20261031-1", import.meta.url).href;
   ui.delay.value = String(DEFAULTS.delay);
   ui.limit.value = String(DEFAULTS.stepLimit);
   ui.limit.max = String(DEFAULTS.maxStepLimit);
-  const state = { running: false, busy: false, dirty: false, editing: false, generation: 0, runToken: 0, console: [] };
+  const state = { running: false, busy: false, loading: false, dirty: false, editing: false, generation: 0, runToken: 0, console: [] };
   const bridge = new BrowserBridge(ui.preview, text => appendConsole(text));
-  const machine = new Zipper(examples[0].source, {
-    callHost: (name, args, signal) => bridge.call(name, args, signal),
-  });
+  const callHost = (name, args, signal) => bridge.call(name, args, signal);
+  let machine = new Zipper(examples[0].source, { callHost });
 
   function render() {
     updateView(ui, machine, state);
   }
 
   function report(error) {
+    if (error.name === "AbortError") return;
     state.running = false;
     render();
     ui.status.textContent = "Error";
@@ -50,50 +52,73 @@ async function mount(root) {
     ui.consoleCount.textContent = "0 messages";
   }
 
-  function restart() {
+  async function restart() {
     // A reset must remain available even while the step-limit field is invalid.
 
-    machine.reset(ui.source.value);
     state.generation += 1;
     state.runToken += 1;
     state.running = false;
     state.busy = false;
-    state.dirty = false;
     bridge.reset();
     clearConsole();
     closeTapeEditor();
+    state.loading = machine instanceof GoZipper;
     render();
-  }
-
-  function loadExample() {
-    const example = examples.find(item => item.id === ui.example.value);
-    requireValue(example !== undefined, "Choose a listed example.");
-    ui.source.value = example.source;
-    ui.exampleDescription.textContent = example.description;
-    updateLines(ui);
-    restart();
-  }
-
-  function prepare(replay) {
-    requireValue(!state.editing, "Apply or cancel tape edits before running.");
-    machine.setStepLimit(Number(ui.limit.value));
-    if (state.dirty || (replay && machine.status === "halted")) {
-      restart();
-    } else {
-      return;
+    try {
+      await machine.reset(ui.source.value);
+      state.dirty = false;
+    } finally {
+      state.loading = false;
+      render();
     }
   }
 
+  async function loadExample() {
+    const example = examples.find(item => item.id === ui.example.value);
+    requireValue(example !== undefined, "Choose a listed example.");
+    ui.source.value = example.source;
+    ui.source.scrollLeft = 0;
+    ui.source.scrollTop = 0;
+    ui.exampleDescription.textContent = example.description;
+    updateLines(ui);
+    await restart();
+  }
+
+  async function prepare(replay) {
+    requireValue(!state.editing, "Apply or cancel tape edits before running.");
+    const limit = Number(ui.limit.value);
+    requireValue(Number.isInteger(limit) && limit >= 1 && limit <= DEFAULTS.maxStepLimit,
+      `Step limit must be a whole number from 1 to ${DEFAULTS.maxStepLimit}.`);
+    if (state.dirty || (replay && machine.status === "halted")) {
+      await restart();
+    }
+    await machine.setStepLimit(limit);
+  }
+
   async function step() {
-    prepare(false);
-    await advance(state.generation);
+    state.busy = true;
+    render();
+    try {
+      await prepare(false);
+      await advance(state.generation);
+    } finally {
+      state.busy = false;
+      render();
+    }
   }
 
   async function advance(generation) {
     state.busy = true;
     const pending = machine.step();
     render();
-    await pending;
+    try {
+      await pending;
+    } catch (error) {
+      if (generation === state.generation) {
+        state.busy = false;
+        throw error;
+      }
+    }
     if (generation === state.generation) {
       state.busy = false;
       render();
@@ -109,7 +134,14 @@ async function mount(root) {
       state.running = false;
       render();
     } else {
-      prepare(true);
+      state.busy = true;
+      render();
+      try {
+        await prepare(true);
+      } catch (error) {
+        state.busy = false;
+        throw error;
+      }
       state.running = true;
       const runToken = state.runToken;
       const generation = state.generation;
@@ -138,6 +170,51 @@ async function mount(root) {
     render();
   }
 
+  async function switchEngine() {
+    state.generation += 1;
+    state.runToken += 1;
+    state.running = false;
+    state.busy = false;
+    state.dirty = false;
+    machine.pending?.abort();
+    machine.dispose?.();
+    bridge.reset();
+    clearConsole();
+    closeTapeEditor();
+    state.loading = ui.engine.value === "go";
+    render();
+    try {
+      const options = { callHost, stepLimit: Number(ui.limit.value), onChange: render };
+      machine = ui.engine.value === "go" ? await GoZipper.create(ui.source.value, options) : new Zipper(ui.source.value, options);
+      interpreterSource.href = ui.engine.value === "go"
+        ? "https://github.com/donomii/zipper/tree/main/internal/engine"
+        : new URL("./zipper.js?v=20261031-1", import.meta.url).href;
+      interpreterSource.toggleAttribute("download", ui.engine.value !== "go");
+      ui.engineHelp.textContent = ui.engine.value === "go"
+        ? "Independent Go interpreter · WebAssembly in a background worker. Switching interpreters restarts your program and page."
+        : "JavaScript interpreter · runs locally in this browser. Switching interpreters restarts your program and page.";
+    } catch (error) {
+      // Keep the editor usable if the optional WASM build is missing or invalid.
+      machine = new Zipper("", { callHost });
+      state.dirty = true;
+      ui.engine.value = "javascript";
+      interpreterSource.href = new URL("./zipper.js?v=20261031-1", import.meta.url).href;
+      interpreterSource.setAttribute("download", "");
+      ui.engineHelp.textContent = "Go could not load. Your source is preserved; JavaScript is available.";
+      throw error;
+    } finally {
+      state.loading = false;
+      render();
+    }
+  }
+
+  async function changeTape(action) {
+    state.busy = true;
+    render();
+    try { await action(); }
+    finally { state.busy = false; render(); }
+  }
+
   function download() {
     const link = document.createElement("a");
     const url = URL.createObjectURL(new Blob([ui.source.value], { type: "text/plain;charset=utf-8" }));
@@ -155,7 +232,7 @@ async function mount(root) {
   on(ui.step, step);
   on(ui.reset, restart);
   on(ui.load, loadExample);
-  on(ui.back, () => { machine.back(); render(); });
+  on(ui.back, () => changeTape(() => machine.back()));
   on(ui.download, download);
   on(ui.editTape, () => {
     state.editing = true;
@@ -166,14 +243,15 @@ async function mount(root) {
     ui.tapeSource.focus();
   });
   on(ui.cancelTape, closeTapeEditor);
-  on(ui.applyTape, () => {
-    machine.editTape(ui.tapeSource.value);
+  on(ui.applyTape, async () => {
+    await changeTape(() => machine.editTape(ui.tapeSource.value));
     closeTapeEditor();
     render();
   });
-  ui.limit.addEventListener("change", () => {
+  ui.engine.addEventListener("change", () => { void switchEngine().catch(report); });
+  ui.limit.addEventListener("change", async () => {
     try {
-      machine.setStepLimit(Number(ui.limit.value));
+      await machine.setStepLimit(Number(ui.limit.value));
       render();
     } catch (error) {
       report(error);
@@ -197,7 +275,23 @@ async function mount(root) {
       return;
     }
   });
-  loadExample();
+  ui.helpToggle.addEventListener("click", () => {
+    ui.guide.open = !ui.guide.open;
+    ui.helpToggle.setAttribute("aria-expanded", String(ui.guide.open));
+    if (ui.guide.open) ui.guide.scrollIntoView({ block: "start" });
+  });
+  ui.guide.addEventListener("toggle", () => {
+    ui.helpToggle.setAttribute("aria-expanded", String(ui.guide.open));
+  });
+  // Keep editing comfortable without a framework or an external editor dependency.
+  ui.source.addEventListener("keydown", event => {
+    if (event.key === "Tab" && !event.shiftKey && !ui.source.readOnly) {
+      event.preventDefault();
+      ui.source.setRangeText("  ", ui.source.selectionStart, ui.source.selectionEnd, "end");
+      ui.source.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  await loadExample();
   // The containing page may embed its own interpreter with an explicit JS host.
   root.dispatchEvent(new CustomEvent("zipper-ready", { bubbles: true }));
 }

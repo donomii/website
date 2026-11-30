@@ -10,13 +10,20 @@
  * @typedef {{kind: "literal", value: string | number | boolean | null | undefined} |
  *   {kind: "reference", id: number}} HostValue
  * @typedef {(name: string, args: HostValue[], signal: AbortSignal) => Promise<HostValue>} CallHost
+ * @typedef {{id: number, snapshot: Snapshot, cause: string, effect: boolean,
+ *   console: readonly string[], branch: number}} TraceEntry
  */
 export const CURSOR = "▮";
+
+export const IDE_DEFAULTS = Object.freeze({
+  maxEntries: 2000, maxBytes: 16000000, watchSteps: 300, maxWatchLength: 2000,
+  maxWatches: 12, delay: 0, maxFileBytes: 800000, draftKey: "zipper-ide-draft-v1",
+});
 
 // These defaults also appear in the playground controls where users can change them.
 export const DEFAULTS = Object.freeze({
   stepLimit: 500,
-  delay: 350,
+  delay: 80,
   maxStepLimit: 10000,
   maxTapeLength: 200000,
   maxNesting: 100,

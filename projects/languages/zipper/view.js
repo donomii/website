@@ -1,5 +1,5 @@
-import { CURSOR } from "./types.js?v=20261004-2";
-import { cursorPosition } from "./syntax.js?v=20261004-2";
+import { CURSOR } from "./types.js?v=20261031-1";
+import { cursorPosition } from "./syntax.js?v=20261031-1";
 
 export function elements(root) {
   return Object.fromEntries([...root.querySelectorAll("[id]")].map(element =>
@@ -30,11 +30,11 @@ export function drawTape(target, machine) {
   return next;
 }
 
-export function updateView(ui, machine, { running, busy, dirty, editing }) {
+export function updateView(ui, machine, { running, busy, dirty, editing, loading }) {
   const next = drawTape(ui.tape, machine);
   const label = running ? "Running" : ({ ready: "Ready", halted: "Finished", error: "Error",
     waiting: "Browser call", limit: "Step limit" }[machine.status]);
-  ui.status.textContent = dirty ? "Edited" : label;
+  ui.status.textContent = loading ? "Loading Go…" : dirty ? "Edited" : label;
   ui.status.dataset.status = machine.status;
   ui.stepCount.textContent = machine.steps + (machine.steps === 1 ? " rewrite" : " rewrites");
   ui.message.textContent = dirty ? "Your edits will start from the beginning on Run or Step." : machine.message;
@@ -42,14 +42,17 @@ export function updateView(ui, machine, { running, busy, dirty, editing }) {
   ui.output.textContent = machine.output;
   ui.outputCount.textContent = machine.output.length + " characters";
   ui.run.innerHTML = running ? '<span aria-hidden="true">Ⅱ</span> Pause' : '<span aria-hidden="true">▶</span> Run';
-  ui.run.disabled = editing || (!running && busy);
-  ui.step.disabled = editing || busy || running || (!dirty && ["halted", "error", "limit"].includes(machine.status));
-  ui.back.disabled = editing || busy || running || dirty || !machine.canBack;
-  ui.editTape.disabled = editing || busy || running || dirty;
-  ui.source.readOnly = editing || busy || running;
+  ui.run.disabled = loading || editing || (!running && busy);
+  ui.step.disabled = loading || editing || busy || running || (!dirty && ["halted", "error", "limit"].includes(machine.status));
+  ui.back.disabled = loading || editing || busy || running || dirty || !machine.canBack;
+  ui.editTape.disabled = loading || editing || busy || running || dirty;
+  ui.source.readOnly = loading || editing || busy || running;
   ui.source.setAttribute("aria-readonly", String(ui.source.readOnly));
-  ui.load.disabled = busy || running;
-  ui.example.disabled = busy || running;
+  ui.load.disabled = loading || busy || running;
+  ui.example.disabled = loading || busy || running;
+  ui.engine.disabled = loading;
+  ui.reset.disabled = loading;
+  ui.limit.disabled = loading;
 }
 
 export function updateLines(ui) {
