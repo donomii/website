@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>/index.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/mainpage/index.html</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>/post/scene_camera.html</loc>
-    <lastmod>2026-01-18</lastmod>
+    <lastmod>2026-01-17</lastmod>
   </url>
   <url>
     <loc>/post/simd_whoops.html</loc>
@@ -318,7 +318,7 @@
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/config/index.html</loc>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/engine/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/engine/items/index.html</loc>
@@ -334,11 +334,11 @@
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/engine/party/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/io/index.html</loc>
@@ -346,11 +346,11 @@
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/render/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/src/runtime/systems/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/crawlofthebeholder/demo/vendor/crawl/crawl-ref/index.html</loc>
@@ -1310,7 +1310,7 @@
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/config/index.html</loc>
@@ -1318,7 +1318,7 @@
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/engine/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/engine/items/index.html</loc>
@@ -1326,11 +1326,11 @@
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/engine/party/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/io/index.html</loc>
@@ -1338,11 +1338,11 @@
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/render/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/src/runtime/systems/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/games/crawlofthebeholder/vendor/crawl/crawl-ref/index.html</loc>
@@ -1614,15 +1614,15 @@
   </url>
   <url>
     <loc>/projects/games/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>/projects/games/kingdomcrown/art/index.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>/projects/games/kingdomcrown/src/index.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>/projects/games/moon-patrol/assets/index.html</loc>
@@ -1646,7 +1646,7 @@
   </url>
   <url>
     <loc>/projects/index.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/projects/javascriptraymarcher/Gallery-2.15.2/img/index.html</loc>
@@ -1734,7 +1734,7 @@
   </url>
   <url>
     <loc>/projects/languages/zipper.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>/projects/liveobjects/.claude/index.html</loc>
@@ -1869,350 +1869,6 @@
     <lastmod>2023-10-03</lastmod>
   </url>
   <url>
-    <loc>/static/Projects/lworld/.git/hooks/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/info/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/logs/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/logs/refs/heads/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/logs/refs/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/logs/refs/remotes/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/logs/refs/remotes/origin/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/06/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/11/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/14/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/15/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/1c/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/1d/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/2c/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/2d/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/2f/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/31/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/35/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/37/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/3b/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/3c/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/40/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/42/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/44/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/4b/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/4c/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/4d/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/4e/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/53/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/55/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/5d/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/5e/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/61/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/67/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/6c/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/6f/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/73/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/74/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/75/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/78/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/80/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/86/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/87/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/89/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/8d/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/8e/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/8f/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/90/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/91/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/92/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/93/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/99/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/9f/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/a2/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/a4/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/a6/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/a9/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/ab/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/b1/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/b4/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/ba/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/c0/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/c2/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/c3/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/cb/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/cd/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/d7/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/d8/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/db/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/dd/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/eb/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/ee/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/ef/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/f7/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/f9/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/fc/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/fd/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/info/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/objects/pack/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/refs/heads/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/refs/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/refs/remotes/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/refs/remotes/origin/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
-    <loc>/static/Projects/lworld/.git/refs/tags/index.html</loc>
-    <lastmod>2023-10-03</lastmod>
-  </url>
-  <url>
     <loc>/static/Projects/lworld/index.html</loc>
     <lastmod>2023-10-03</lastmod>
   </url>
@@ -2258,7 +1914,7 @@
   </url>
   <url>
     <loc>/static/index.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>/static/mainpage/index.html</loc>
