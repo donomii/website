@@ -8,9 +8,9 @@
 			<title>blog / Compilers make me :(</title>
 			<style>
 				@media (prefers-color-scheme: dark){
-					body {
+					:root {
 						background:#000;
-						--bg-color: #000;
+						color: #eee;
 					}
 				}
 				body{
@@ -18,7 +18,18 @@
 					max-width:40em;
 					padding:0 .62em 3.24em;
 					font:1.2em/1.62 sans-serif;
-					--bg-color: white;
+				}
+				.content-divider {
+					display: flex;
+					align-items: center;
+					gap: .5em;
+					width: 20%;
+					margin: 2em auto;
+				}
+				.content-divider::before, .content-divider::after {
+					content: "";
+					flex: 1;
+					border-top: 2px solid currentColor;
 				}
 				h1,h2,h3 {
 					line-height:1.2
@@ -95,7 +106,7 @@
 					top: 1rem;
 					left: 1rem;
 					text-decoration: none;
-					color: #888;
+					color: #666;
 					font-size: 0.9em;
 					transition: color 0.2s;
 					z-index: 1000;
@@ -105,7 +116,7 @@
 				}
 				@media (prefers-color-scheme: dark){
 					.home-link {
-						color: #555;
+						color: #aaa;
 					}
 					.home-link:hover {
 						color: #ccc;
@@ -122,7 +133,7 @@
 <p>Forcing GCC to emit the correct SIMD code</p>
 </div>
 <div style="clear:both"></div>
-<div style="text-align: center; margin: 2em 0;"><span style="display: inline-block; width: 20%; border-top: 2px solid #333; position: relative;"><span style="position: absolute; top: -0.6em; left: 50%; transform: translateX(-50%); background: var(--bg-color, white); padding: 0 0.5em; font-size: 1.5em;">◆</span></span></div>
+<div class="content-divider" aria-hidden="true">◆</div>
 <p>I was adding SIMD support to <a href="../../projects/crtrm/index.html">crtrm</a>.  <a href="http://en.wikipedia.org/wiki/SIMD">SIMD</a> is a CPU feature that gives a speed boost to mathematics by doing 4 maths operations at the same time, instead of the more usual 1.  Today everybody's computer has some version of SIMD, so sooner or later I would have to support it.</p>
 <p>After some fooling around with compiler options and C definitions, I got something that compiled fine.  Until I looked at the actual display window, that is.  It was completely corrupted.  More than a little bit concerned, I switched off SIMD, and everything looked perfect.  SIMD on, corrupted.  SIMD off, fine.</p>
 <p>Luckily I had enough experience to be sure that my code was solid, and so I started trying to figure out what was wrong.  As it turned out, the problem was neither my code, nor SIMD, but GCC.  After fewer hours than I expected, I found the answer in my debug output:</p>

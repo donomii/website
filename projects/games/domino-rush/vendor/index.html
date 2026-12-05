@@ -8,9 +8,9 @@
 			<title>content/projects/games/domino-rush/vendor</title>
 			<style>
 				@media (prefers-color-scheme: dark){
-					body {
+					:root {
 						background:#000;
-						--bg-color: #000;
+						color: #eee;
 					}
 				}
 				body{
@@ -18,7 +18,18 @@
 					max-width:40em;
 					padding:0 .62em 3.24em;
 					font:1.2em/1.62 sans-serif;
-					--bg-color: white;
+				}
+				.content-divider {
+					display: flex;
+					align-items: center;
+					gap: .5em;
+					width: 20%;
+					margin: 2em auto;
+				}
+				.content-divider::before, .content-divider::after {
+					content: "";
+					flex: 1;
+					border-top: 2px solid currentColor;
 				}
 				h1,h2,h3 {
 					line-height:1.2
@@ -95,7 +106,7 @@
 					top: 1rem;
 					left: 1rem;
 					text-decoration: none;
-					color: #888;
+					color: #666;
 					font-size: 0.9em;
 					transition: color 0.2s;
 					z-index: 1000;
@@ -105,7 +116,7 @@
 				}
 				@media (prefers-color-scheme: dark){
 					.home-link {
-						color: #555;
+						color: #aaa;
 					}
 					.home-link:hover {
 						color: #ccc;

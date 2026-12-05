@@ -8,9 +8,9 @@
 			<title>Languages</title>
 			<style>
 				@media (prefers-color-scheme: dark){
-					body {
+					:root {
 						background:#000;
-						--bg-color: #000;
+						color: #eee;
 					}
 				}
 				body{
@@ -18,7 +18,18 @@
 					max-width:40em;
 					padding:0 .62em 3.24em;
 					font:1.2em/1.62 sans-serif;
-					--bg-color: white;
+				}
+				.content-divider {
+					display: flex;
+					align-items: center;
+					gap: .5em;
+					width: 20%;
+					margin: 2em auto;
+				}
+				.content-divider::before, .content-divider::after {
+					content: "";
+					flex: 1;
+					border-top: 2px solid currentColor;
 				}
 				h1,h2,h3 {
 					line-height:1.2
@@ -95,7 +106,7 @@
 					top: 1rem;
 					left: 1rem;
 					text-decoration: none;
-					color: #888;
+					color: #666;
 					font-size: 0.9em;
 					transition: color 0.2s;
 					z-index: 1000;
@@ -105,7 +116,7 @@
 				}
 				@media (prefers-color-scheme: dark){
 					.home-link {
-						color: #555;
+						color: #aaa;
 					}
 					.home-link:hover {
 						color: #ccc;
@@ -122,7 +133,7 @@
 <p>I keep writing new programming languages.  Not sure why.</p>
 </div>
 <div style="clear:both"></div>
-<div style="text-align: center; margin: 2em 0;"><span style="display: inline-block; width: 20%; border-top: 2px solid #333; position: relative;"><span style="position: absolute; top: -0.6em; left: 50%; transform: translateX(-50%); background: var(--bg-color, white); padding: 0 0.5em; font-size: 1.5em;">◆</span></span></div>
+<div class="content-divider" aria-hidden="true">◆</div>
 <p>It was probably inevitable.  After too many years of writing code in programming languages, I gave in to the voices in my head that kept asking &quot;why do we have to do it like this?  Isn't there something better?&quot;</p>
 <h2 id="zipper">Zipper</h2>
 <p><a href="zipper.html">Zipper</a> is a text-replacement programming language: the way many people think interpreters work.  It runs each part of the program, and replaces that part with the result.   Eventually, the only thing left is the answer.</p>

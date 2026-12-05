@@ -48,7 +48,61 @@ const Math3D = (() => {
         let out = identity(); out[0] = c; out[1] = s; out[4] = -s; out[5] = c; return out;
     }
 
-    return { identity, multiply, perspective, translate, scale, rotateX, rotateY, rotateZ };
+    function quatIdentity() { return { w: 1, x: 0, y: 0, z: 0 }; }
+
+    function quatMultiply(a, b) {
+        return {
+            w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+            x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+            y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+            z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w
+        };
+    }
+
+    function quatNormalize(q) {
+        const len = Math.sqrt(q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z) || 1;
+        return { w: q.w / len, x: q.x / len, y: q.y / len, z: q.z / len };
+    }
+
+    function quatToMat4(q) {
+        const w = q.w, x = q.x, y = q.y, z = q.z;
+        const xx = x * x, yy = y * y, zz = z * z;
+        const xy = x * y, xz = x * z, yz = y * z;
+        const wx = w * x, wy = w * y, wz = w * z;
+        const out = identity();
+        out[0] = 1 - 2 * (yy + zz);
+        out[1] = 2 * (xy + wz);
+        out[2] = 2 * (xz - wy);
+        out[4] = 2 * (xy - wz);
+        out[5] = 1 - 2 * (xx + zz);
+        out[6] = 2 * (yz + wx);
+        out[8] = 2 * (xz + wy);
+        out[9] = 2 * (yz - wx);
+        out[10] = 1 - 2 * (xx + yy);
+        return out;
+    }
+
+    function trackballPoint(clientX, clientY, bounds) {
+        const diameter = Math.min(bounds.width, bounds.height);
+        const x = (2 * (clientX - bounds.left) - bounds.width) / diameter;
+        const y = (bounds.height - 2 * (clientY - bounds.top)) / diameter;
+        const radiusSquared = x * x + y * y;
+        // Continue the sphere smoothly past its rim so a drag can roll the model.
+        const z = radiusSquared <= 0.5 ? Math.sqrt(1 - radiusSquared) : 0.5 / Math.sqrt(radiusSquared);
+        const length = Math.hypot(x, y, z);
+        return [x / length, y / length, z / length];
+    }
+
+    function trackballRotation(start, end, orientation) {
+        const [ax, ay, az] = start, [bx, by, bz] = end;
+        // (cross(start, end), 1 + dot(start, end)) gives the shortest arc after normalization.
+        const delta = { x: ay * bz - az * by, y: az * bx - ax * bz,
+            z: ax * by - ay * bx, w: 1 + ax * bx + ay * by + az * bz };
+        return quatNormalize(quatMultiply(delta, orientation));
+    }
+
+    return { identity, multiply, perspective, translate, scale, rotateX, rotateY, rotateZ,
+        quatIdentity, quatToMat4, trackballPoint, trackballRotation };
 })();
 
 class Renderer {

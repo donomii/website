@@ -9,8 +9,8 @@ class App {
 
         this.mode = 'POT'; // GALLERY, SNEK, POT
         this.selection = 0;
-        this.rotation = Math3D.identity();
-        this.potRotation = Math3D.identity();
+        this.orientations = { POT: Math3D.quatIdentity(), GALLERY: Math3D.quatIdentity(), SNEK: Math3D.quatIdentity() };
+        this.drag = null;
 
         this.hinges = new Array(24).fill(Math.PI);
         this.targetHinges = new Array(24).fill(Math.PI);
@@ -61,26 +61,42 @@ class App {
 
     initEvents() {
         window.addEventListener('resize', () => this.resize());
-        let isDown = false, lastX, lastY;
-        this.canvas.addEventListener('mousedown', (e) => { isDown = true; lastX = e.clientX; lastY = e.clientY; });
-        window.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            const dx = e.clientX - lastX, dy = e.clientY - lastY;
-            if (this.mode === 'POT') {
-                const ry = Math3D.rotateY(dx * 0.01), rx = Math3D.rotateX(dy * 0.01);
-                this.potRotation = Math3D.multiply(this.potRotation, Math3D.multiply(ry, rx));
-            } else if (this.mode === 'SNEK' || this.mode === 'GALLERY') {
-                this.rotation = Math3D.multiply(this.rotation, Math3D.rotateY(dx * 0.01));
-            }
-            lastX = e.clientX; lastY = e.clientY;
-        });
-        window.addEventListener('mouseup', () => isDown = false);
-        this.canvas.addEventListener('click', (e) => {
-            if (this.mode === 'GALLERY') {
-                this.selection = (this.selection + 1) % DATA.PLANT_GALLERY.length;
-                this.updateLabels();
+        this.canvas.addEventListener('pointerdown', (e) => {
+            if (e.button === 0 && e.isPrimary && !this.drag) {
+                const bounds = this.canvas.getBoundingClientRect();
+                this.drag = { id: e.pointerId, bounds, x: e.clientX, y: e.clientY, moved: false,
+                    anchor: Math3D.trackballPoint(e.clientX, e.clientY, bounds),
+                    orientation: this.orientations[this.mode] };
+                this.canvas.setPointerCapture(e.pointerId);
             }
         });
+        this.canvas.addEventListener('pointermove', (e) => this.rotateDrag(e));
+        this.canvas.addEventListener('pointerup', (e) => {
+            if (this.drag?.id === e.pointerId) {
+                this.rotateDrag(e);
+                const tapped = !this.drag.moved;
+                this.drag = null;
+                if (tapped && this.mode === 'GALLERY') {
+                    this.selection = (this.selection + 1) % DATA.PLANT_GALLERY.length;
+                    this.updateLabels();
+                }
+            }
+        });
+        this.canvas.addEventListener('lostpointercapture', (e) => {
+            if (this.drag?.id === e.pointerId) this.drag = null;
+        });
+    }
+
+    rotateDrag(e) {
+        const drag = this.drag;
+        if (drag?.id === e.pointerId) {
+            // Allow a few pixels of finger movement during a gallery tap.
+            drag.moved ||= Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4;
+            if (drag.moved) {
+                const point = Math3D.trackballPoint(e.clientX, e.clientY, drag.bounds);
+                this.orientations[this.mode] = Math3D.trackballRotation(drag.anchor, point, drag.orientation);
+            }
+        }
     }
 
     updateSnek() {
@@ -110,18 +126,18 @@ class App {
         const proj = Math3D.perspective(1.57, aspect, 0.1, 1000);
         const view = Math3D.translate(0, 0, -6);
 
-        let lsys = "", comp = [1, 0, 0], rot = this.rotation;
+        let lsys = "", comp = [1, 0, 0];
         if (this.mode === 'GALLERY') {
             lsys = DATA.PLANT_GALLERY[this.selection]; comp = DATA.PLANT_COMPENSATIONS[this.selection];
         } else if (this.mode === 'POT') {
-            lsys = "RandomBonsai"; comp = DATA.POT_COMPENSATION; rot = this.potRotation;
+            lsys = "RandomBonsai"; comp = DATA.POT_COMPENSATION;
             this.ensurePot(); // Double check it exists
         } else {
             lsys = DATA.SNEK_L_SYSTEM; comp = [1, 0, 0];
         }
 
         const modelBase = Math3D.multiply(Math3D.translate(comp[1], comp[2], 0), Math3D.scale(comp[0], comp[0], comp[0]));
-        const modelFinal = Math3D.multiply(modelBase, rot);
+        const modelFinal = Math3D.multiply(modelBase, Math3D.quatToMat4(this.orientations[this.mode]));
 
         const commands = LSystemEngine.tokenize(lsys);
         const interp = new LSystemEngine.Interpreter();
@@ -150,13 +166,16 @@ class App {
     }
 
     setMode(m) {
-        this.mode = m; this.rotation = Math3D.identity();
+        this.mode = m; this.drag = null;
         if (m === 'POT') {
             this.potRules = POT_GEN.generate();
             delete this.renderer.models["RandomBonsai"];
             this.ensurePot();
         } else if (m === 'SNEK') {
+            this.orientations.SNEK = Math3D.quatIdentity();
             this.updateSnek();
+        } else {
+            this.orientations.GALLERY = Math3D.quatIdentity();
         }
         this.updateLabels();
     }

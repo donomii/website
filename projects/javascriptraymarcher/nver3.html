@@ -8,9 +8,9 @@
 			<title>Javascript Ray Marcher v0.3</title>
 			<style>
 				@media (prefers-color-scheme: dark){
-					body {
+					:root {
 						background:#000;
-						--bg-color: #000;
+						color: #eee;
 					}
 				}
 				body{
@@ -18,7 +18,18 @@
 					max-width:40em;
 					padding:0 .62em 3.24em;
 					font:1.2em/1.62 sans-serif;
-					--bg-color: white;
+				}
+				.content-divider {
+					display: flex;
+					align-items: center;
+					gap: .5em;
+					width: 20%;
+					margin: 2em auto;
+				}
+				.content-divider::before, .content-divider::after {
+					content: "";
+					flex: 1;
+					border-top: 2px solid currentColor;
 				}
 				h1,h2,h3 {
 					line-height:1.2
@@ -95,7 +106,7 @@
 					top: 1rem;
 					left: 1rem;
 					text-decoration: none;
-					color: #888;
+					color: #666;
 					font-size: 0.9em;
 					transition: color 0.2s;
 					z-index: 1000;
@@ -105,7 +116,7 @@
 				}
 				@media (prefers-color-scheme: dark){
 					.home-link {
-						color: #555;
+						color: #aaa;
 					}
 					.home-link:hover {
 						color: #ccc;
@@ -121,7 +132,7 @@
 			<div class="summary">
 </div>
 <div style="clear:both"></div>
-<div style="text-align: center; margin: 2em 0;"><span style="display: inline-block; width: 20%; border-top: 2px solid #333; position: relative;"><span style="position: absolute; top: -0.6em; left: 50%; transform: translateX(-50%); background: var(--bg-color, white); padding: 0 0.5em; font-size: 1.5em;">◆</span></span></div>
+<div class="content-divider" aria-hidden="true">◆</div>
 <style type="text/css">
 canvas { border: 1px solid black; }
 </style>
