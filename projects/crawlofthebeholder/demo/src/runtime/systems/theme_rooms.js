@@ -1105,7 +1105,7 @@
           if (cached) {
             return cached;
           } else {
-            // Original mode omits invented props; retain actual DCSS fixtures.
+            // Original mode omits invented props; retain actual DCSS props.
             const furniture = layout.furniture.filter((piece) => !piece.tile.startsWith("furniture://"))
               .map((piece) => ({ ...piece, tile: classicEnvironmentAsset(piece.tile) }));
             const classic = { ...layout, furniture, furnitureByCell: new Map(furniture.map((piece) => [keyOf(piece.x, piece.y), piece])) };

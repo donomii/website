@@ -21,7 +21,7 @@ const COTB_SCRIPTS = [
     "src/runtime/engine/party/movement.js",
     "src/runtime/engine/party/traversal.js",
     "src/runtime/engine/party/interaction.js",
-    "src/runtime/engine/party/fixtures.js",
+    "src/runtime/engine/party/props.js",
     "src/runtime/engine/party/inventory.js",
     "src/runtime/engine/items/elements.js",
     "src/runtime/engine/party/items.js",

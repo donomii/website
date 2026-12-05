@@ -1,9 +1,9 @@
 (function () {
   window.CotBRuntime = window.CotBRuntime || {};
-  window.CotBRuntime.installPartyFixtures = function (context) {
+  window.CotBRuntime.installPartyProps = function (context) {
     with (context) {
 
-      function fixtureTarget() {
+      function propTarget() {
         const here = decorAt(state.x, state.y);
         if (here) return { decor: here, x: state.x, y: state.y };
         const forward = dirAt(0);
@@ -29,7 +29,7 @@
       }
 
 
-      function clearFixtureAilments() {
+      function clearPropAilments() {
         const cleared = [];
         if (state.poisonedTurns > 0) {
           state.poisonedTurns = 0;
@@ -47,7 +47,7 @@
       }
 
 
-      function fixtureBenefitMessage(decor, benefits, fallback) {
+      function propBenefitMessage(decor, benefits, fallback) {
         state.message = benefits.length > 0 ? `${decor.name} ${benefits.join(" and ")}.` : fallback;
       }
 
@@ -60,7 +60,7 @@
         }
 
         const healed = healParty(decor.name.includes("tidal") ? 8 : 10);
-        const cleared = clearFixtureAilments();
+        const cleared = clearPropAilments();
         const benefits = [];
         if (healed > 0) benefits.push(`heals ${healed}`);
         if (cleared.length > 0) benefits.push(`clears ${cleared.join(", ")}`);
@@ -85,7 +85,7 @@
         }
         if (repaired > 0) benefits.push(`repairs ${repaired} item${repaired === 1 ? "" : "s"}`);
         addEffect("ice", [target, { x: state.x, y: state.y }]);
-        fixtureBenefitMessage(decor, benefits, `${decor.name} runs cool over the party.`);
+        propBenefitMessage(decor, benefits, `${decor.name} runs cool over the party.`);
       }
 
 
@@ -174,14 +174,14 @@
       }
 
 
-      // Fixtures share one interface — use(decor, target) — and are matched by a
+      // Props share one interface — use(decor, target) — and are matched by a
       // name token. Detect the token once (priority order preserved; "pillar"
       // aliases the column behavior) and dispatch through the table instead of a
-      // chain of name.includes branches. Adding a fixture is one row.
-      const FIXTURE_TOKENS = [
+      // chain of name.includes branches. Adding a prop is one row.
+      const PROP_TOKENS = [
         // Gravestones of fallen runs (graves module) — salvage and respects.
         ["gravestone", (decor, target) => {
-          if (typeof useGraveFixture === "function") useGraveFixture(decor, target);
+          if (typeof useGraveProp === "function") useGraveProp(decor, target);
           else state.message = `${decor.name} stands silent.`;
         }],
         ["shrine", useShrine],
@@ -195,9 +195,9 @@
         ["dais", useDais]
       ];
 
-      function useFixture(decor, target) {
+      function useProp(decor, target) {
         const name = decor.name.toLowerCase();
-        const match = FIXTURE_TOKENS.find(([token]) => name.includes(token));
+        const match = PROP_TOKENS.find(([token]) => name.includes(token));
         if (match) {
           match[1](decor, target);
           return;
@@ -267,8 +267,8 @@
       }
 
 
-      function interactFixture() {
-        const target = fixtureTarget();
+      function interactProp() {
+        const target = propTarget();
         if (!target) return false;
         // Chests open into loot (or a mimic ambush).
         if (target.decor.kind === "chest") {
@@ -280,7 +280,7 @@
           currentFloorState().discovered.add(keyOf(target.decor.x, target.decor.y));
           return true;
         }
-        // Merchant decor opens a shop modal instead of being marked as a one-shot fixture.
+        // Merchant decor opens a shop modal instead of being marked as a one-shot prop.
         if (target.decor.kind === "merchant" && typeof openShopAt === "function" && openShopAt(target.decor)) {
           currentFloorState().discovered.add(keyOf(target.decor.x, target.decor.y));
           return true;
@@ -291,17 +291,17 @@
         }
         markDecorUsed(target.decor);
         currentFloorState().discovered.add(keyOf(target.decor.x, target.decor.y));
-        useFixture(target.decor, target);
+        useProp(target.decor, target);
         advanceTurn();
         render();
         return true;
       }
 
       Object.assign(context, {
-        fixtureTarget,
+        propTarget,
         healParty,
-        clearFixtureAilments,
-        fixtureBenefitMessage,
+        clearPropAilments,
+        propBenefitMessage,
         useFountain,
         useIdol,
         useStatue,
@@ -312,10 +312,10 @@
         useAltar,
         shrineBlessingFor,
         useShrine,
-        useFixture,
+        useProp,
         chestSpawnCell,
         openChest,
-        interactFixture,
+        interactProp,
       });
     }
   };

@@ -541,7 +541,7 @@ window.CotBResources = {
           "id": "column-1",
           "name": "crumbled column",
           "shortName": "column",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/crumbled_column_2.png",
           "x": 10,
           "y": 1
@@ -550,7 +550,7 @@ window.CotBResources = {
           "id": "fountain-1",
           "name": "dry fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/dry_fountain.png",
           "x": 8,
           "y": 9
@@ -559,7 +559,7 @@ window.CotBResources = {
           "id": "grave-1",
           "name": "old gravestone",
           "shortName": "grave",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/gravestone_blank.png",
           "x": 15,
           "y": 5
@@ -1471,7 +1471,7 @@ window.CotBResources = {
           "id": "fountain-2",
           "name": "blue fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/blue_fountain.png",
           "x": 7,
           "y": 7
@@ -1480,7 +1480,7 @@ window.CotBResources = {
           "id": "pot-2",
           "name": "flower pot",
           "shortName": "pot",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/flower_pot_1.png",
           "x": 12,
           "y": 4
@@ -1489,7 +1489,7 @@ window.CotBResources = {
           "id": "lectern-2",
           "name": "dusty lectern",
           "shortName": "lectern",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/lectern.png",
           "x": 8,
           "y": 10
@@ -2292,7 +2292,7 @@ window.CotBResources = {
           "id": "conduit-3",
           "name": "fiery conduit",
           "shortName": "conduit",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 8,
           "y": 7
@@ -2301,7 +2301,7 @@ window.CotBResources = {
           "id": "idol-3",
           "name": "orcish idol",
           "shortName": "idol",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/orcish_idol.png",
           "x": 4,
           "y": 6
@@ -3126,7 +3126,7 @@ window.CotBResources = {
           "id": "beogh-banner",
           "name": "Beogh banner",
           "shortName": "banner",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/ensign_beogh.png",
           "x": 5,
           "y": 5
@@ -3144,7 +3144,7 @@ window.CotBResources = {
           "id": "skull-pike",
           "name": "skull pike",
           "shortName": "pike",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/skull_pike_1.png",
           "x": 5,
           "y": 10
@@ -3976,7 +3976,7 @@ window.CotBResources = {
           "id": "tree-lair",
           "name": "ancient tree",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree4.png",
           "x": 6,
           "y": 11
@@ -3985,7 +3985,7 @@ window.CotBResources = {
           "id": "tree-lair-2",
           "name": "bent tree",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree8.png",
           "x": 2,
           "y": 8
@@ -4927,7 +4927,7 @@ window.CotBResources = {
           "id": "maze-tree-1",
           "name": "twisted tree",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree12.png",
           "x": 6,
           "y": 10
@@ -4936,7 +4936,7 @@ window.CotBResources = {
           "id": "maze-tree-2",
           "name": "old fungus",
           "shortName": "fungus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree_petrified1.png",
           "x": 4,
           "y": 6
@@ -5983,7 +5983,7 @@ window.CotBResources = {
           "id": "lava-conduit-1",
           "name": "fiery conduit",
           "shortName": "conduit",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_1.png",
           "x": 7,
           "y": 3
@@ -5992,7 +5992,7 @@ window.CotBResources = {
           "id": "lava-conduit-2",
           "name": "fiery conduit",
           "shortName": "conduit",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_2.png",
           "x": 3,
           "y": 2
@@ -6768,7 +6768,7 @@ window.CotBResources = {
           "id": "mangrove-swamp",
           "name": "mangrove",
           "shortName": "mangrove",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/mangrove3.png",
           "x": 6,
           "y": 5
@@ -6777,7 +6777,7 @@ window.CotBResources = {
           "id": "dead-tree-swamp",
           "name": "drowned tree",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree_dead3.png",
           "x": 2,
           "y": 2
@@ -7689,7 +7689,7 @@ window.CotBResources = {
           "id": "worm-mangrove",
           "name": "mangrove roots",
           "shortName": "roots",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/mangrove2.png",
           "x": 4,
           "y": 1
@@ -7707,7 +7707,7 @@ window.CotBResources = {
           "id": "worm-dead-tree",
           "name": "dead tree",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/trees/tree_dead2.png",
           "x": 5,
           "y": 1
@@ -8688,7 +8688,7 @@ window.CotBResources = {
           "id": "sea-pillar",
           "name": "salt pillar",
           "shortName": "pillar",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/silver_statue_0.png",
           "x": 9,
           "y": 5
@@ -8697,7 +8697,7 @@ window.CotBResources = {
           "id": "shoals-fountain",
           "name": "tidal fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fountain_double_decker.png",
           "x": 9,
           "y": 3
@@ -9485,7 +9485,7 @@ window.CotBResources = {
           "id": "stream-statue",
           "name": "sea-worn statue",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/silver_statue_1.png",
           "x": 5,
           "y": 3
@@ -9503,7 +9503,7 @@ window.CotBResources = {
           "id": "stream-lantern",
           "name": "stone lantern",
           "shortName": "lantern",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fountain_stone_lantern.png",
           "x": 2,
           "y": 4
@@ -10598,7 +10598,7 @@ window.CotBResources = {
           "id": "naga-statue",
           "name": "naga statue",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_naga.png",
           "x": 11,
           "y": 6
@@ -11572,7 +11572,7 @@ window.CotBResources = {
           "id": "web-sheet",
           "name": "web sheet",
           "shortName": "web",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/traps/cobweb_NESW.png",
           "x": 5,
           "y": 2
@@ -12975,7 +12975,7 @@ window.CotBResources = {
           "id": "slime-crystal",
           "name": "slimy crystal",
           "shortName": "crystal",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/bedevilled_crystal_abyss_1.png",
           "x": 7,
           "y": 4
@@ -12993,7 +12993,7 @@ window.CotBResources = {
           "id": "slime-spirits",
           "name": "bottled spirits",
           "shortName": "spirits",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/bottled_spirits.png",
           "x": 2,
           "y": 6
@@ -14671,7 +14671,7 @@ window.CotBResources = {
           "id": "grave-crypt-1",
           "name": "carved gravestone",
           "shortName": "grave",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/gravestone_writing1.png",
           "x": 2,
           "y": 5
@@ -14680,7 +14680,7 @@ window.CotBResources = {
           "id": "sarcophagus-crypt-1",
           "name": "sealed sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_sealed.png",
           "x": 2,
           "y": 3
@@ -14689,7 +14689,7 @@ window.CotBResources = {
           "id": "skull-pike-crypt-1",
           "name": "skull pike",
           "shortName": "pike",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/skull_pike_1.png",
           "x": 8,
           "y": 2
@@ -15536,7 +15536,7 @@ window.CotBResources = {
           "id": "necropolis-crypt-2",
           "name": "weathered headstone",
           "shortName": "headstone",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/necropolis_gravestone_0.png",
           "x": 2,
           "y": 6
@@ -15545,7 +15545,7 @@ window.CotBResources = {
           "id": "sarcophagus-crypt-2",
           "name": "cracked sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_pedestal_left.png",
           "x": 9,
           "y": 6
@@ -15554,7 +15554,7 @@ window.CotBResources = {
           "id": "angel-crypt-2",
           "name": "weeping statue",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_angel.png",
           "x": 2,
           "y": 7
@@ -16460,7 +16460,7 @@ window.CotBResources = {
           "id": "bookcase-elf-1",
           "name": "crystal bookcase",
           "shortName": "books",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_bookcase1.png",
           "x": 10,
           "y": 3
@@ -16469,7 +16469,7 @@ window.CotBResources = {
           "id": "shelf-elf-1",
           "name": "magic shelf",
           "shortName": "shelf",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/stone_magic_shelf2.png",
           "x": 3,
           "y": 7
@@ -16478,7 +16478,7 @@ window.CotBResources = {
           "id": "fountain-elf-1",
           "name": "clear fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/blue_fountain.png",
           "x": 4,
           "y": 5
@@ -17356,7 +17356,7 @@ window.CotBResources = {
           "id": "bookcase-elf-2",
           "name": "crystal bookcase",
           "shortName": "books",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_bookcase3.png",
           "x": 7,
           "y": 12
@@ -17365,7 +17365,7 @@ window.CotBResources = {
           "id": "shelf-elf-2",
           "name": "magic shelf",
           "shortName": "shelf",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/stone_magic_shelf3.png",
           "x": 4,
           "y": 6
@@ -17374,7 +17374,7 @@ window.CotBResources = {
           "id": "fountain-elf-2",
           "name": "sparkling fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/dry_fountain.png",
           "x": 7,
           "y": 14
@@ -18247,7 +18247,7 @@ window.CotBResources = {
           "id": "banner-vaults-1",
           "name": "vault banner",
           "shortName": "banner",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_banner_beogh.png",
           "x": 3,
           "y": 3
@@ -18256,7 +18256,7 @@ window.CotBResources = {
           "id": "fountain-vaults-1",
           "name": "marble fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/blue_fountain.png",
           "x": 10,
           "y": 3
@@ -18265,7 +18265,7 @@ window.CotBResources = {
           "id": "lectern-vaults-1",
           "name": "oak lectern",
           "shortName": "lectern",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/lectern.png",
           "x": 10,
           "y": 2
@@ -19073,7 +19073,7 @@ window.CotBResources = {
           "id": "banner-vaults-2",
           "name": "silver banner",
           "shortName": "banner",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_icon_chei.png",
           "x": 7,
           "y": 1
@@ -19082,7 +19082,7 @@ window.CotBResources = {
           "id": "fountain-vaults-2",
           "name": "silver fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/blue_fountain.png",
           "x": 9,
           "y": 2
@@ -19091,7 +19091,7 @@ window.CotBResources = {
           "id": "statue-vaults-2",
           "name": "vault sentry statue",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_angel.png",
           "x": 9,
           "y": 1
@@ -20016,7 +20016,7 @@ window.CotBResources = {
           "id": "grave-depths-1",
           "name": "granite gravestone",
           "shortName": "grave",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/gravestone_writing2.png",
           "x": 7,
           "y": 2
@@ -20025,7 +20025,7 @@ window.CotBResources = {
           "id": "fountain-depths-1",
           "name": "black fountain",
           "shortName": "fountain",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/decor/dry_fountain.png",
           "x": 8,
           "y": 2
@@ -20034,7 +20034,7 @@ window.CotBResources = {
           "id": "statue-depths-1",
           "name": "crumbled column",
           "shortName": "column",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/depths_crumbled_column.png",
           "x": 3,
           "y": 2
@@ -21027,7 +21027,7 @@ window.CotBResources = {
           "id": "sigil-depths-2",
           "name": "binding sigil",
           "shortName": "sigil",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_wall_depths_3.png",
           "x": 2,
           "y": 6
@@ -21036,7 +21036,7 @@ window.CotBResources = {
           "id": "chain-depths-2",
           "name": "chained sentinel",
           "shortName": "chains",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_icon_makhleb.png",
           "x": 9,
           "y": 4
@@ -21045,7 +21045,7 @@ window.CotBResources = {
           "id": "brazier-depths-2",
           "name": "black brazier",
           "shortName": "brazier",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 6,
           "y": 9
@@ -22927,7 +22927,7 @@ window.CotBResources = {
           "id": "brazier-geh",
           "name": "infernal brazier",
           "shortName": "brazier",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 6,
           "y": 9
@@ -22936,7 +22936,7 @@ window.CotBResources = {
           "id": "chain-geh",
           "name": "chained skull",
           "shortName": "chains",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_icon_makhleb.png",
           "x": 5,
           "y": 6
@@ -22945,7 +22945,7 @@ window.CotBResources = {
           "id": "sigil-geh",
           "name": "asmodean sigil",
           "shortName": "sigil",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/hell10.png",
           "x": 4,
           "y": 2
@@ -24655,7 +24655,7 @@ window.CotBResources = {
           "id": "crypt-tar",
           "name": "black sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_sealed.png",
           "x": 3,
           "y": 5
@@ -24664,7 +24664,7 @@ window.CotBResources = {
           "id": "skull-tar",
           "name": "skull pike",
           "shortName": "pike",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/skull_pike_2.png",
           "x": 5,
           "y": 9
@@ -24673,7 +24673,7 @@ window.CotBResources = {
           "id": "grave-tar",
           "name": "weathered tomb",
           "shortName": "tomb",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/necropolis_gravestone_1.png",
           "x": 3,
           "y": 8
@@ -25570,7 +25570,7 @@ window.CotBResources = {
           "id": "forge-dis",
           "name": "iron forge",
           "shortName": "forge",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 9,
           "y": 5
@@ -25579,7 +25579,7 @@ window.CotBResources = {
           "id": "chain-dis",
           "name": "iron chains",
           "shortName": "chains",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_icon_makhleb.png",
           "x": 12,
           "y": 7
@@ -25588,7 +25588,7 @@ window.CotBResources = {
           "id": "statue-dis",
           "name": "iron sentry",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_angel.png",
           "x": 14,
           "y": 9
@@ -26475,7 +26475,7 @@ window.CotBResources = {
           "id": "sigil-aby",
           "name": "abyssal sigil",
           "shortName": "sigil",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_wall_zot_2.png",
           "x": 10,
           "y": 2
@@ -26484,7 +26484,7 @@ window.CotBResources = {
           "id": "crystal-aby",
           "name": "warp crystal",
           "shortName": "crystal",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_wall_depths_3.png",
           "x": 11,
           "y": 2
@@ -26493,7 +26493,7 @@ window.CotBResources = {
           "id": "altar-aby",
           "name": "Lugonu's altar",
           "shortName": "altar",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/orb_dais.png",
           "x": 14,
           "y": 4
@@ -27425,7 +27425,7 @@ window.CotBResources = {
           "id": "sceptre-decor-pan",
           "name": "shattered sceptre",
           "shortName": "sceptre",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 6,
           "y": 7
@@ -27434,7 +27434,7 @@ window.CotBResources = {
           "id": "sigil-pan",
           "name": "panlord sigil",
           "shortName": "sigil",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_wall_zot_0.png",
           "x": 10,
           "y": 4
@@ -27443,7 +27443,7 @@ window.CotBResources = {
           "id": "throne-pan",
           "name": "obsidian throne",
           "shortName": "throne",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_depths_zot_angel.png",
           "x": 10,
           "y": 6
@@ -28471,7 +28471,7 @@ window.CotBResources = {
           "id": "sarcophagus-tomb",
           "name": "royal sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_pedestal_right.png",
           "x": 4,
           "y": 1
@@ -28480,7 +28480,7 @@ window.CotBResources = {
           "id": "obelisk-tomb",
           "name": "granite obelisk",
           "shortName": "obelisk",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/depths_crumbled_column.png",
           "x": 6,
           "y": 7
@@ -28489,7 +28489,7 @@ window.CotBResources = {
           "id": "hieroglyph-tomb",
           "name": "royal hieroglyphs",
           "shortName": "glyphs",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/gravestone_writing2.png",
           "x": 7,
           "y": 7
@@ -29396,7 +29396,7 @@ window.CotBResources = {
           "id": "sarcophagus-oss",
           "name": "forgotten sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_sealed.png",
           "x": 4,
           "y": 4
@@ -29405,7 +29405,7 @@ window.CotBResources = {
           "id": "grave-oss",
           "name": "chipped headstone",
           "shortName": "grave",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/gravestone_blank.png",
           "x": 6,
           "y": 5
@@ -29414,7 +29414,7 @@ window.CotBResources = {
           "id": "skull-oss",
           "name": "skull pile",
           "shortName": "skulls",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/skull_pike_2.png",
           "x": 2,
           "y": 5
@@ -30035,7 +30035,7 @@ window.CotBResources = {
           "id": "pillar-ice",
           "name": "ice pillar",
           "shortName": "pillar",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/ice_block4.png",
           "x": 2,
           "y": 2
@@ -30044,7 +30044,7 @@ window.CotBResources = {
           "id": "crystal-ice",
           "name": "frost crystal",
           "shortName": "crystal",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/ice_wall4.png",
           "x": 2,
           "y": 5
@@ -30053,7 +30053,7 @@ window.CotBResources = {
           "id": "statue-ice",
           "name": "frozen sentinel",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_angel.png",
           "x": 1,
           "y": 4
@@ -30800,7 +30800,7 @@ window.CotBResources = {
           "id": "statue-bailey",
           "name": "granite statue with axe",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/crumbled_column_3.png",
           "x": 4,
           "y": 6
@@ -30809,7 +30809,7 @@ window.CotBResources = {
           "id": "banner-bailey",
           "name": "orcish banner",
           "shortName": "banner",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/ensign_beogh.png",
           "x": 4,
           "y": 7
@@ -30818,7 +30818,7 @@ window.CotBResources = {
           "id": "lectern-bailey",
           "name": "warmaster's lectern",
           "shortName": "lectern",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/lectern.png",
           "x": 8,
           "y": 6
@@ -31484,7 +31484,7 @@ window.CotBResources = {
           "id": "conduit-vol",
           "name": "fiery conduit",
           "shortName": "conduit",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/fiery_conduit_0.png",
           "x": 8,
           "y": 5
@@ -31493,7 +31493,7 @@ window.CotBResources = {
           "id": "brazier-vol",
           "name": "obsidian brazier",
           "shortName": "brazier",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/wall/wall_icon_makhleb.png",
           "x": 9,
           "y": 8
@@ -32355,7 +32355,7 @@ window.CotBResources = {
           "id": "tree-necro",
           "name": "dead tree of woe",
           "shortName": "tree",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/necropolis_gravestone_2.png",
           "x": 4,
           "y": 1
@@ -32364,7 +32364,7 @@ window.CotBResources = {
           "id": "sarcophagus-necro",
           "name": "silent sarcophagus",
           "shortName": "sarcophagus",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/sarcophagus_pedestal_right.png",
           "x": 5,
           "y": 1
@@ -32373,7 +32373,7 @@ window.CotBResources = {
           "id": "grave-necro",
           "name": "weathered tombstone",
           "shortName": "grave",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/necropolis_gravestone_1.png",
           "x": 6,
           "y": 1
@@ -33130,7 +33130,7 @@ window.CotBResources = {
           "id": "altar-desol",
           "name": "abandoned altar",
           "shortName": "altar",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/ensign_beogh.png",
           "x": 13,
           "y": 9
@@ -33139,7 +33139,7 @@ window.CotBResources = {
           "id": "pillar-desol",
           "name": "salt pillar",
           "shortName": "pillar",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/crumbled_column_1.png",
           "x": 1,
           "y": 9
@@ -33148,7 +33148,7 @@ window.CotBResources = {
           "id": "statue-desol",
           "name": "weathered angel statue",
           "shortName": "statue",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/statues/statue_angel.png",
           "x": 2,
           "y": 4
@@ -33926,7 +33926,7 @@ window.CotBResources = {
           "id": "bookcase-wiz",
           "name": "wizard's bookcase",
           "shortName": "books",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/crystal_bookcase1.png",
           "x": 13,
           "y": 4
@@ -33935,7 +33935,7 @@ window.CotBResources = {
           "id": "orb-wiz",
           "name": "scrying orb",
           "shortName": "orb",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/vaults/orb_dais.png",
           "x": 15,
           "y": 2
@@ -33944,7 +33944,7 @@ window.CotBResources = {
           "id": "shelf-wiz",
           "name": "alchemist's shelf",
           "shortName": "shelf",
-          "kind": "fixture",
+          "kind": "prop",
           "tile": "vendor/crawl/crawl-ref/source/rltiles/dngn/wall/stone_magic_shelf2.png",
           "x": 5,
           "y": 9

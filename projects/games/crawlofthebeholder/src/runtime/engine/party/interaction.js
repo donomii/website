@@ -113,7 +113,7 @@
           return;
         }
         if (interactTrap()) return;
-        if (interactFixture()) return;
+        if (interactProp()) return;
         if (interactDoor()) return;
         if (typeof furnitureTarget === "function" && typeof useFurniture === "function") {
           const ft = furnitureTarget();

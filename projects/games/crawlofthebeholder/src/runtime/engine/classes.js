@@ -300,7 +300,7 @@
         return null;
       }
 
-      function placeFixtureDecor(floorIndex, idPrefix, name, shortName, kind = "fixture") {
+      function placePropDecor(floorIndex, idPrefix, name, shortName, kind = "prop") {
         const floor = resources.floors[floorIndex];
         if (!floor) return;
         floor.decor = floor.decor || [];
@@ -322,9 +322,9 @@
       function seedAltars() {
         if (context.altarsDisabled || state.altarsSeeded) return;
         state.altarsSeeded = true;
-        for (const floorIndex of ALTAR_FLOORS) placeFixtureDecor(floorIndex, "altar", "altar of reflection", "altar");
-        for (const floorIndex of SHRINE_FLOORS) placeFixtureDecor(floorIndex, "shrine", "wayside shrine", "shrine");
-        for (const floorIndex of CHEST_FLOORS) placeFixtureDecor(floorIndex, "chest", "wooden chest", "chest", "chest");
+        for (const floorIndex of ALTAR_FLOORS) placePropDecor(floorIndex, "altar", "altar of reflection", "altar");
+        for (const floorIndex of SHRINE_FLOORS) placePropDecor(floorIndex, "shrine", "wayside shrine", "shrine");
+        for (const floorIndex of CHEST_FLOORS) placePropDecor(floorIndex, "chest", "wooden chest", "chest", "chest");
       }
 
       Object.assign(context, {
@@ -333,7 +333,7 @@
         SHRINE_FLOORS,
         CHEST_FLOORS,
         seedAltars,
-        placeFixtureDecor,
+        placePropDecor,
         findOpenAltarCell,
         classFor,
         ensureClassAssignments,

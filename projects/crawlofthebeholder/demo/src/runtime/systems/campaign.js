@@ -390,7 +390,7 @@
       }
 
       // The seal of Zot: descending into the sanctum needs enough runes. Only
-      // active once a campaign has been normalized, so fixture/snapshot tests on
+      // active once a campaign has been normalized, so sample/snapshot tests on
       // the baked world are unaffected.
       function runeGateBlocks(nextIndex) {
         if (context.campaignDisabled) return false;

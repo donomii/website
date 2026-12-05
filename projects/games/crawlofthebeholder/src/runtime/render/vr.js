@@ -33,7 +33,7 @@
 
       // Minimal VR session/view utility strip (non-gameplay controls only).
       // All gameplay actions (moving, turning, attacking, shoving, doors, traps,
-      // floor items, fixtures, walls, stairs, class abilities, cards, and mode
+      // floor items, props, walls, stairs, class abilities, cards, and mode
       // switching) happen directly on the 3D tabletop via physical grabs, drops,
       // gestures, Mode Totems, and 3D Tactical Cards.
       const VR_CONTROL_COLS = 2;

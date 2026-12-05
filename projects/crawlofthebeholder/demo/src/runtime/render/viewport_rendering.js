@@ -2277,8 +2277,8 @@
         if (stairs) return { kind: "stairs", entry: { ...stairs, id: `stairs-${stairs.direction}-${state.x}-${state.y}`, x: state.x, y: state.y, direction: stairs.direction }, action: "interact" };
         const trap = typeof trapTarget === "function" ? trapTarget() : null;
         if (trap) return { kind: "trap", entry: trap, action: "disarm" };
-        const fixture = typeof fixtureTarget === "function" ? fixtureTarget() : null;
-        if (fixture) return { kind: "decor", entry: fixture.decor, action: "interact" };
+        const prop = typeof propTarget === "function" ? propTarget() : null;
+        if (prop) return { kind: "decor", entry: prop.decor, action: "interact" };
         const door = typeof doorTarget === "function" ? doorTarget() : null;
         if (door) return { kind: "door", entry: { id: `door-${door.x}-${door.y}`, x: door.x, y: door.y }, action: "interact" };
         return null;

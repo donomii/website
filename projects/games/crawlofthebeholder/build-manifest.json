@@ -32,7 +32,7 @@
     "src/runtime/engine/monster_ai.js",
     "src/runtime/engine/monster_traits.js",
     "src/runtime/engine/party/combat.js",
-    "src/runtime/engine/party/fixtures.js",
+    "src/runtime/engine/party/props.js",
     "src/runtime/engine/party/interaction.js",
     "src/runtime/engine/party/inventory.js",
     "src/runtime/engine/party/items.js",

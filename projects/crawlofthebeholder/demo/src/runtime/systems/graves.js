@@ -50,7 +50,7 @@
         return grave;
       }
 
-      function useGraveFixture(decor, target) {
+      function useGraveProp(decor, target) {
         const salvage = decor.salvage || 0;
         state.gold = (state.gold || 0) + salvage;
         if (typeof addEffect === "function") addEffect("halo", [target]);
@@ -59,7 +59,7 @@
           : "The party bows before the weathered grave.";
       }
 
-      Object.assign(context, { lastFallenRun, seedGrave, useGraveFixture });
+      Object.assign(context, { lastFallenRun, seedGrave, useGraveProp });
       seedGrave();
     }
   };

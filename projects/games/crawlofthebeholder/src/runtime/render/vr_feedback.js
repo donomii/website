@@ -233,7 +233,7 @@
       }
       const decor = c.decorAt(x, y);
       const piece = c.furnitureAt(x, y);
-      for (const object of [decor, piece].filter(Boolean)) lines.push(`${object.name} — ${object.interact || object.kind || "fixture"}`);
+      for (const object of [decor, piece].filter(Boolean)) lines.push(`${object.name} — ${object.interact || object.kind || "prop"}`);
       for (const cloud of fs.clouds.filter((cloud) => here(cloud) && cloud.turns > 0)) lines.push(`${cloud.kind} cloud · ${cloud.turns} turns`);
       for (const mark of c.floorMarksAt(x, y)) lines.push(`${mark.kind} floor mark`);
       return lines.filter(Boolean);

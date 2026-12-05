@@ -16,7 +16,7 @@
   runtime.installPartyMovement(context);
   runtime.installPartyTraversal(context);
   runtime.installPartyInteraction(context);
-  runtime.installPartyFixtures(context);
+  runtime.installPartyProps(context);
   runtime.installPartyInventory(context);
   runtime.installItemElements(context);
   runtime.installPartyItems(context);
