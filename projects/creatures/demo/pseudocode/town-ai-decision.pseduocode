@@ -1,0 +1,4 @@
+decisionPrompt(snapshot): validate resident identity, bounded personality and needs, real action/destination choices, availability, journal, memories, household and neighbours. Reject duplicate choices. Return the exact choice map, a finite JSON schema and model messages containing game data.
+diaryPrompt(snapshot, choice response, choice map): validate the model's exact choice ID and only expected fields. Return a diary schema and short first-person intention prompt containing the selected destination, personality, household and remembered events.
+readDecision(content, choice map, model): require exact choice and diary fields, a permitted choice ID and nonempty bounded text. Resolve the choice to its original action/destination and return the public diary with model identity. Never repair invalid output.
+

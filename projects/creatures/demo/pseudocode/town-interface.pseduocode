@@ -1,0 +1,9 @@
+TownInterface: town, scene view, camera, pointer controls, selection, placement mode and save callback.
+Build selector chooses a type; pointer hover previews validity; click places and charges only on success.
+A click without dragging selects scene geometry; Escape cancels placement and selection.
+Resident inspector shows editable name, personality, needs, current destination, home, assigned bed, relationships and labelled journal. A disclosure shows lasting experiences; a labelled selector suggests a single permitted activity.
+Building inspector shows editable name, occupancy and furnishing choices; selecting cottages lifts their roofs. Public venue occupancy explains reserved spots and waiting visitors. Location selector starts free relocation; preview uses relocation validation and a successful placement preserves the selected building.
+Home, furnishing, activity and relocation changes use validated state operations and save immediately. Household readouts identify each resident's assigned bed. Activity choices explain when visitors must wait outside and show bench rest as an energy-restoring option.
+Refresh readouts without replacing focused inputs; preserve journal scroll position.
+Resident picker focuses camera and selection on a loaded resident.
+

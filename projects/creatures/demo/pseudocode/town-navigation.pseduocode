@@ -1,0 +1,9 @@
+Grid uses shared cell width and town boundary constants.
+insideBuilding: report whether a world point lies within a building footprint.
+layoutConnected: require all unoccupied grid cells to form one walkable region.
+routeToPoint: connect a fractional starting position to reachable grid space without crossing a building; when starting indoors exit through the front; find a walkable grid route and connect to the destination. Reject an unreachable destination.
+routeToBuilding: follow a clear route to the front access cell, then enter the building.
+openDestinations: return separated clear points in walkable cells, excluding points occupied by residents or already used as route destinations.
+roamingRoute: choose a distinct reachable open destination using the resident seed and return its route.
+waitingRoute: choose a nearby clear waiting point outside a full venue and return its route.
+

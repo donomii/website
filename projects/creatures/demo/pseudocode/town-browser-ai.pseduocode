@@ -1,0 +1,8 @@
+BROWSER_AI: pinned runtime URL, default half-precision and compatible model IDs, context size, output limit and loading/decision deadlines.
+BrowserResidentAI: progress callback, worker, monotonically increasing request IDs, pending request records and model identity.
+start: require a secure context and WebGPU; launch the module worker; handle worker errors; request model loading and return its identity.
+send: assign a request ID, retain promise completion and timer, post the request. A deadline terminates the worker and rejects every pending request.
+receive: deliver loading progress or match a completion to its pending request; clear its timer and resolve or reject it.
+decide: send one real snapshot, connect caller cancellation to worker shutdown, remove the cancellation listener after completion.
+stop: terminate the worker, clear all timers and reject all pending operations; no unresolved promises remain.
+

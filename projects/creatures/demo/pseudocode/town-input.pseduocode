@@ -1,0 +1,8 @@
+TownInput coordinates keyboard, standard controller and immersive camera input.
+Desktop: WASD/arrows and left stick pan; Q/E and right-stick horizontal orbit; plus/minus and right-stick vertical zoom.
+Enter or controller A selects the centre of the view; HTML selectors retain native keyboard input.
+VR entry appears according to actual WebXR support. Preserve desktop camera while immersive.
+VR forward stick aims at ground; trigger teleports to that point; horizontal stick snap-turns ninety degrees once per release.
+Without teleport aiming, trigger or runtime hand-select chooses the pointed resident or building.
+On leaving VR restore desktop camera and pointer controls. Dispose keyboard listeners on page exit.
+

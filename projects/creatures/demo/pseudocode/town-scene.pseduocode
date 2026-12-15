@@ -1,0 +1,7 @@
+TownScene: original animated actors, procedural building objects, selection ring and placement preview.
+syncBuildings: create or refresh changed building positions and furnishings using the same coordinates as the simulation; retain current selection.
+addActor: instantiate a real loaded model, validate its finite nonzero bounds, retain its largest extent, attach stable resident identity and register it as active.
+select: lift the selected cottage roof and restore other roofs.
+update: position and animate residents from simulation state; scale figures at activity spots by their largest extent to fit their places, pose sleepers on their assigned beds, expose the selected resident's occupied room and track selection.
+pick: raycast visible actor and building geometry and return the nearest tagged identity.
+

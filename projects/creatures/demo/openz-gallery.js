@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { openZActors } from './openz-actors.js?v=20261124-1';
+import { openZActors } from './openz-actors.js?v=20261212-4';
 
 const root = new URL('./assets/openz/', import.meta.url);
 const stage = document.querySelector('#stage');

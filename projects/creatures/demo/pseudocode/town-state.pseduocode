@@ -1,0 +1,19 @@
+Town: version, time, coins, building sequence, buildings and residents.
+Building: identity, kind, name, grid position, furnishings.
+Resident: model identity, name, personality traits, aspiration, needs, home, activity, route, relationships and journal.
+
+createTown: return the starting homes, public venues and building coins.
+addResident: reuse saved identity or deterministically derive a personality and name; choose a separate clear arrival site, assign a free bed and log arrival.
+placementError: check building type, square bounds, funds for construction, occupants, entrance access and connected walkable layout; exclude the moved building and carried occupants when relocating.
+placeBuilding: validate placement and plan replacement routes before changing state; charge coins, add the building and apply routes while preserving active plans.
+moveBuilding: validate the proposed location and plan routes before changing state; preserve identity, furniture, households and coins; carry occupants at their existing offsets, reroute travellers and waiting visitors, and preserve resident object identities.
+furnish: validate existing home, furniture, space and funds; charge and add furniture.
+assignHome: validate home and capacity; allocate a distinct bed, release the previous activity, invalidate older AI plans, record the move and remember the home.
+route: find a walkable route around buildings to the front entrance, then inside; reject unreachable destinations.
+choices: return public venues with spot availability, the resident's own home and available furnishings, bench rest and walking around the town. Full public venues remain valid choices that require waiting.
+decide: validate action, target and public diary; reserve an allowed furnishing or public spot and route to its shared coordinates. When a public venue is full, route to a clear waiting point outside with no reservation. Exploration chooses a clear roaming destination. Append a labelled journal entry. Player suggestions remain protected until completion.
+tick: advance active residents by elapsed time; drain needs; follow routes; admit waiting visitors when a spot becomes free; finish activities only after arrival and their actual duration; choose routines using needs, personality, distance and destination crowding. Waiting earns no rewards. A route failure must not complete the failed activity.
+Completed work earns coins; food, sleep in an assigned bed, gardens, home relaxation, plant care and nearby conversation restore corresponding needs. Conversation updates mutual relationships. Completed experiences become lasting memories; intentions do not.
+snapshot: give AI one resident's traits, needs, available choices, nearby neighbours, household, recent journal and lasting experiences.
+validateTown: reject unsupported, malformed, out-of-range or inconsistent saved data without rewriting it. Optional household and waiting fields preserve earlier valid saves; validate bed uniqueness, furniture identity, public spot identity and unique reservations, queue destinations, memory subjects and player revision when present.
+

@@ -1,5 +1,5 @@
 import * as T from "../../projects/games/domino-rush/vendor/three.module.js";
-import { islands, seedPrice } from "../../projects/games/asteroid-farmer/game.mjs";
+import { islands, seedPrice } from "../../projects/games/asteroid-farmer/game.js";
 
 export const outposts = [[0, 0], [-2.7, -2.6], [2.7, -2.6]];
 

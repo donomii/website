@@ -1,5 +1,5 @@
 import * as T from "../../projects/games/domino-rush/vendor/three.module.js";
-import { moduleLimit, ports, types } from "../../projects/games/accumulative-station/station.mjs";
+import { moduleLimit, ports, types } from "../../projects/games/accumulative-station/station.js";
 
 // The original simulation uses z for height and y for its second horizontal axis.
 const point = ([x, y, z]) => new T.Vector3(x, z, y);

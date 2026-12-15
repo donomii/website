@@ -1,0 +1,5 @@
+Public venue spot layout: four places for cafés and workshops, six for gardens and three for benches. Each place has a stable venue-number identity and local coordinates.
+venueLayout: return a building's public activity places in local coordinates.
+venueReservations: return residents travelling to or using reserved public places; waiting visitors do not reserve a place.
+venueSpot: retain the resident's own valid reservation or return a currently unreserved place; return no place when full.
+

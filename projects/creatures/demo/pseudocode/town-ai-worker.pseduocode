@@ -1,0 +1,5 @@
+Worker owns the inference engine, selected model and serial request state.
+load: inspect a real WebGPU adapter, choose the supported precision, load the pinned runtime and model asynchronously, report actual progress and return model identity.
+decide: validate a real snapshot and construct constrained action choices. Generate and validate one choice ID. Generate a separate public diary for that selected action using the resident personality, household and memories. Reject incomplete or invalid output; return action, target, diary and model.
+Message handler accepts load and decide requests by ID. Reject overlapping or unknown requests. Return results or descriptive errors. All heavy model work stays in this worker.
+

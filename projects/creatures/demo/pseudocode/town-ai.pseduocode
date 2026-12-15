@@ -1,0 +1,7 @@
+ResidentAI: town, status callback, backend, selected mode, readiness, loading state, request state, generation number, round-robin cursor and selected-resident priority.
+check: validate the mode, cancel the previous backend and increment the generation number. Needs only disables scheduling. Other modes asynchronously load the requested backend; ignore old-generation completion. Report actual failures and schedule a bounded retry.
+update: when idle and due, load an unavailable backend or choose a resident fairly, giving the selected resident alternate priority. Residents completing a player suggestion are temporarily excluded.
+request: asynchronously submit a real snapshot including remembered experiences. Discard responses from a cancelled generation or superseded by a player instruction. Otherwise validate and apply the decision and append its public AI diary. Delay the next decision from actual completion time.
+Keep simulation running during inference. On failure log the real error and delay the next attempt; reload a terminated browser worker.
+stop: invalidate pending replies, abort local requests, terminate the browser backend and disable scheduling.
+

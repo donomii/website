@@ -1,0 +1,6 @@
+homeLayout: return shared local furniture positions and stable IDs for four original beds and all added objects.
+bedAssignments: retain explicit bed assignments; allocate remaining free indices in household order for earlier saved residents.
+activitySpot: sleep uses the resident's own bed; relaxing and tending use a table or plant not reserved by another travelling or active resident.
+remember: accept only a real supported event, merge repeated kind/subject events with an increased count and updated time, retain the latest twenty-four.
+memorySummary: provide up to eight recent recorded experiences and counts for the AI.
+

@@ -1,0 +1,8 @@
+Read saved town; reject invalid state and preserve stored text on failure.
+Create scene, camera, lighting, ground, town view, interface, input and AI scheduler. Restore and validate the saved Resident AI mode, defaulting to Automatic only when no preference exists. Mode changes save the selection and restart the AI backend; invalid saved preferences are reported without silent repair.
+Load original resident models and scenery asynchronously; expose actual progress and failures.
+Register each successful model as one stable resident; keep saved records for models that fail to load.
+Each animation frame: advance unpaused simulation, schedule AI, handle camera input, update actors and render.
+Periodically refresh inspector and validate/save state; save player edits immediately.
+On page exit: save state, abort client inference, stop rendering and detach input.
+

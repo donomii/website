@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World Stuff - Population Simulator</title>
+    <title>Creature Town</title>
     <style>
         body {
             margin: 0;
@@ -45,14 +45,31 @@
         }
         #credits a { color: inherit; }
     </style>
+    <link rel="stylesheet" href="town.css?v=20261212-4">
 </head>
 <body>
     <div id="canvas-container"></div>
+    <header>
+        <div><h1>Creature Town</h1><span class="town-time"><span id="town-clock">Day 1, 08:00</span> · <span id="town-coins" title="Town money: earn it at workshops and spend it on buildings and furniture">500 coins</span></span></div>
+        <label>Build <select id="build-kind" title="Choose a building, then click a clear plot. Escape cancels."><option value="">Inspect town</option></select></label>
+        <label>Find <select id="resident-list" title="Choose a resident to focus the camera and read their journal"><option value="">A resident…</option></select></label>
+        <label>Time <select id="town-speed" title="Pause residents while you build or read"><option value="normal">Running</option><option value="paused">Paused</option></select></label>
+    </header>
+    <aside id="resident-inspector" aria-label="Selected resident or building" hidden></aside>
+    <p id="town-message" role="status">Build a home, meet a neighbour, and watch their stories unfold.</p>
     <details id="info"><summary>Help and loading</summary>
         <strong>Camera controls</strong><br>
         Left/Middle Drag: Grab and slide the ground<br>
         Right Drag: Orbit and tilt the camera<br>
         Scroll: Zoom toward the pointer<br>
+        <p>Click a resident for their thoughts, needs, home and memories, or suggest an activity. They use their assigned bed, relax at home tables and tend houseplants. Click a cottage to lift its roof and add furniture. Choose a building above, then click a clear plot; Escape cancels. Workshops earn building coins.</p>
+        <p>Keyboard: WASD or arrows pan, Q/E turn, +/− zoom, Enter selects at the centre. Touch: tap selects and drag pans. Standard controller: left stick pans, right stick turns and zooms, A selects at the centre.</p>
+        <p>VR: Enter VR when available. Stick forward aims teleport; trigger teleports. Left/right turns 90°. Point and trigger selects a resident. Hand selection uses the headset's pinch gesture.</p>
+        <p>The town saves in this browser. AI and simulation journal entries are labelled separately.</p>
+        <label>Resident AI <select id="ai-mode" title="Choose where resident decisions and diary entries are generated"><option value="auto">Automatic</option><option value="browser">Browser AI</option><option value="local">Local launcher</option><option value="off">Needs only</option></select></label>
+        <p>Automatic uses Ollama in the local launcher, otherwise Browser AI. Browser AI downloads about 900 MB once, caches the model and runs on this device; it needs WebGPU and HTTPS. Local launcher uses your installed model. Needs only stops model loading and generation while residents follow their needs. Changing this setting restarts AI; your choice is saved here.</p>
+        <span id="ai-status">Preparing resident AI…</span>
+        <span id="vr-status"></span>
         <span id="model-status">Loading animated models…</span>
         <span id="scenery-status">Loading scenery…</span>
     </details>
@@ -66,6 +83,6 @@
             }
         }
     </script>
-    <script type="module" src="main.js?v=20261124-1"></script>
+    <script type="module" src="town-main.js?v=20261212-4"></script>
 </body>
 </html>

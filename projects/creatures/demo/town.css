@@ -1,0 +1,43 @@
+:root { color-scheme: light; font: 14px/1.45 system-ui, sans-serif; color: #293f35; }
+body { margin: 0; overflow: hidden; background: #b9d4d3; }
+#canvas-container { width: 100vw; height: 100dvh; }
+canvas { display: block; }
+header { position: absolute; top: 14px; left: 18px; right: 18px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; pointer-events: none; }
+header > * { pointer-events: auto; }
+h1 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+.town-time { font-size: 12px; }
+label { display: flex; align-items: center; gap: 6px; }
+select, input { min-height: 32px; border: 1px solid #637f6d66; border-radius: 5px; padding: 3px 7px; font: inherit; color: #293f35; background: #fff9eae8; max-width: 230px; }
+:focus-visible { outline: 3px solid #b86a36; outline-offset: 3px; }
+#town-message { position: absolute; bottom: 18px; left: 18px; max-width: min(620px, calc(100vw - 40px)); margin: 0; padding: 6px 10px; border-radius: 5px; background: #fff9eacc; font-size: 12px; pointer-events: none; }
+#info { position: absolute; top: 68px; left: 18px; max-width: 320px; font-size: 12px; color: #293f35; background: transparent; padding: 0; }
+summary { cursor: pointer; width: fit-content; padding: 4px 8px; background: #fff9eacc; border-radius: 4px; }
+#info[open] { background: #fff9eaf5; padding: 12px; border-radius: 8px; max-height: calc(100dvh - 180px); overflow: auto; }
+#info p { margin: 8px 0; }
+#model-status, #scenery-status, #ai-status { display: block; margin: 8px 0; }
+#resident-inspector { position: absolute; right: 18px; top: 76px; width: 290px; padding: 18px; max-height: calc(100dvh - 145px); overflow: auto; border: 1px solid #ffffff99; border-radius: 10px; background: #fff9eaf2; box-shadow: 0 8px 35px #293f3525; }
+#resident-inspector[hidden] { display: none; }
+#resident-inspector p { margin: 9px 0; }
+#resident-inspector label { align-items: flex-start; flex-direction: column; }
+#resident-inspector input, #resident-inspector select { box-sizing: border-box; width: 100%; max-width: none; }
+.eyebrow { text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
+.explanation { font-size: 11px; color: #5a6a5d; }
+.aspiration { font-style: italic; }
+h2 { font-size: 17px; margin: 18px 0 6px; }
+.journal { padding: 0; list-style: none; max-height: 260px; overflow: auto; }
+.journal li { padding: 10px 0; border-top: 1px solid #293f3522; }
+.journal small { font-size: 10px; color: #697665; }
+.journal p { font-size: 13px; }
+#credits { position: absolute; bottom: 6px; right: 12px; font-size: 10px; background: #fff9eacc; padding: 3px 6px; }
+#credits a { color: #293f35; }
+#vr-entry { position: absolute; bottom: 45px; left: 18px; }
+@media (max-width: 700px) {
+    header { top: 8px; left: 10px; right: 10px; gap: 5px 12px; }
+    h1 { font-size: 17px; }
+    header label { font-size: 11px; }
+    header select { max-width: 135px; font-size: 11px; }
+    #info { top: 100px; left: 10px; }
+    #resident-inspector { right: 8px; top: 140px; width: min(255px, calc(100vw - 55px)); max-height: calc(100dvh - 225px); padding: 12px; }
+    #town-message { left: 8px; bottom: 20px; max-width: calc(100vw - 36px); font-size: 10px; }
+}
+

@@ -1,0 +1,6 @@
+TownAIBackend: status callback, optional browser client, abort controller, model identity, backend label and stopped state.
+local: query the actual same-origin service with a deadline; require successful health and a model identity.
+start: explicit Local launcher uses the local service; Automatic tries it only on loopback hosts and otherwise uses Browser AI. Explicit Browser AI starts the worker directly. Show progress and retain the actual loaded model.
+decide: send a snapshot to the chosen real backend with cancellation and a deadline; return a validated backend decision or report its error.
+stop: abort local work and terminate the browser client.
+

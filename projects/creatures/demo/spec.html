@@ -5,7 +5,7 @@
 			<meta name="viewport" content="width=device-width, initial-scale=1">
 			<meta name="color-scheme" content="light dark">
 			<link rel="icon" type="image/png" href="data:image/png;base64,">
-			<title>Digital Creatures specification</title>
+			<title>Creature Town specification</title>
 			<style>
 				@media (prefers-color-scheme: dark){
 					:root {
@@ -127,227 +127,42 @@
 			<article>
 			<header>
 
-			<h1>Digital Creatures specification</h1>
+			<h1>Creature Town specification</h1>
 			</header>
-			<p>This project is to be a small playground for playing with interacting populations with a graphical display.  The graphics should be simple but neat and appealing, primarily block based and simple forms.  The will be 3D, with the camera start position looking down onto the whole plane from an isometric viewpoint.</p>
-<p>There should be a ground plane populated by animated 3D actors that move around just above the ground.  Each actor must turn to face its direction of travel.</p>
-<p>Load one hundred thirty-one creatures from genuine game-model bundles and freely reusable animated-asset collections.  The Menu project's floaty2 desktop pet supplies nine UFO:AI actors: Taman, Ortnok, Shevaar, Bloodspider, Hovernet, Alien Tank, male PHALANX soldier, female PHALANX soldier, and civilian.  Fourteen more animated UFO:AI actors from Menu's pinned source catalogue join them: Taman variants B, C, and D; Taman in light and medium armour; Ortnok variants B and C; Ortnok in light and medium armour; Shevaar variants B and C; Advanced Bloodspider; Advanced Hovernet; and Fish.  The same catalogue supplies the Egoboo Bat, Cockatrice, Crab, and Minotore plus Sauerbraten's Hellpig.  Twenty-four more models from the pinned Egoboo collection join them: Cobol, Demon, Fire Lizard, Grub Bug, Lumpkin, Trog, Spider, Pit Cobra, Sand Troll, Jelly, Ghoul, Nautilus, Eyeball, Mimic, Mosquito, Scatterbrain, Trorc, Vampyre, Animated Mace, Carpet Mimic, Mephit, Rust Eater, Varguile, and Zombi.  Sixteen CC0 glTF actors from Quaternius' Ultimate Monsters collection add Blue Demon, Bunny, Cactoro, Dino, Frog, Mushroom King, Yeti, Cat, Chicken, Dog, Green Blob, Evolved Mushnub, Wizard, Evolved Armabee, Dragon, and Squidle.  Twenty-nine more glTF actors from the same collection add Monkroose, two Ninjas, three Orcs, two Tribals, Blob Alien, Blob Birb, Blob Cactoro, Blob Fish, Green Spiky Blob, Mushnub, Blob Pigeon, Pink Blob, Blob Yeti, Alpaking, Evolved Alpaking, Armabee, Evolved Dragon, Ghost, Skull Ghost, Glub, Evolved Glub, Goleling, Evolved Goleling, Hywirl, and Flying Pigeon.  Four original FBX bundles from that collection add Alien, Birb, Demon, and Fish with their shared texture atlas.  The Khronos glTF Sample Assets Fox adds one CC0/CC BY 4.0 actor.  KayKit's CC0 character packs add Barbarian, Knight, Mage, Rogue, Hooded Rogue, Skeleton Mage, Skeleton Minion, Skeleton Rogue, and Skeleton Warrior.  The CC0 RobotExpressive model from the three.js examples adds one Quaternius robot.  Seven OpenZ robot classes and twelve wildlife actors, including both raptor skins, use the original game's movement and idle animation data.  Have them randomly pick a place to move to, then move to it over the course of a few seconds.</p>
-<p>The camera uses RTS controls.  Left or middle click and drag must raycast onto the ground so the selected ground point stays under the pointer while the map slides.  Right click and drag must orbit horizontally and tilt vertically around the current ground target.  The tilt is limited to 15-75 degrees above the ground so the camera cannot flip or pass through the plane.  The scroll wheel must zoom toward the ground point under the pointer, with an 8-170 world-unit distance limit.  The camera target stays within the 140-by-140 ground plane.  Pointer capture must keep an active drag working when the pointer leaves the canvas, and the browser context menu must not interrupt right-button orbiting.</p>
-<h2 id="animated-creature-models">Animated Creature Models</h2>
-<ul>
-<li>Load each original MD2 body and diffuse skin.  Read UFO:AI animation tables and separate head <code>tag_head</code> attachments, Egoboo animation ranges from the MD2 frame-name prefixes, and Hellpig animation ranges from the <code>md2-config.txt</code> web copy of Sauerbraten's original <code>md2.cfg</code>; retain the original beside it for provenance because the public host rejects <code>.cfg</code> requests.</li>
-<li>Load glTF 2.0 JSON and binary actors with their embedded skeletal rigs, materials, textures, and named animation clips.  Clone each skinned hierarchy independently and cross-fade between its configured movement and idle clips.</li>
-<li>The OpenZ collection browser loads one model at a time. It includes the nineteen simulation actors and all 323 FBX and GLB source files from release 1.5. The six motion-only files display their skeletons. Each original can be downloaded from the viewer.</li>
-<li>Load original FBX actors with their skeletal rigs, named animation clips, and shared texture atlas.  Clone each skinned hierarchy independently and normalize it with the same movement and idle contract as the glTF actors.</li>
-<li>Keep only the configured running and idle clips in the KayKit and RobotExpressive web copies, losslessly resample them, prune unused data, and quantize uncompressed vertex attributes so the ten actors add less than three megabytes of model data.</li>
-<li>Demand-load model bundles through two concurrent workers instead of requesting the entire collection at once.  Interleave the source collections, spawn each creature immediately after its bundle validates, and yield between bundles so the simulation stays responsive while loading continues.</li>
-<li>Retry transient HTTP and network failures up to three total attempts with exponential backoff.  A permanent model failure must not remove creatures that already loaded or prevent later bundles from loading; show running and failed counts and log the detailed failure without substituting invented geometry.</li>
-<li>Give local JavaScript module URLs a shared release-version query so browsers do not retain obsolete loader modules under the public host's month-long JavaScript cache.  Bump every local module query together whenever the demo's JavaScript changes.</li>
-<li>Use the actor's configured walking animation while it moves and its configured standing animation while it waits.</li>
-<li>Demon, Grub Bug, Jelly, Ghoul, Eyeball, Mosquito, Scatterbrain, Animated Mace, Mephit, and Varguile use their native DA animation loops, slowed while waiting.  Carpet Mimic and Zombi use WA movement and DA idle frames; the remaining additional actors use WB movement and DA idle frames.</li>
-<li>Interpolate the compressed MD2 vertex frames and head attachment transforms, updating rendered geometry at 30 animation steps per second.</li>
-<li>Normalize each actor to an appropriate world height while preserving its original proportions; use a model-specific collision radius and carry blocks above its head or body.</li>
-<li>Reject malformed or missing model, animation, tag, skin, glTF scene, or skeletal clip data and show a visible loading failure instead of substituting invented geometry.</li>
-<li>Keep each bundle's original license and pinned-source provenance receipt beside the web assets, credit Hellpig creator Psionic, and link to those records from the demo.</li>
-</ul>
-<h2 id="scenery-models">Scenery Models</h2>
-<ul>
-<li>Place forty-two CC0 buildings and structures from KayKit's Medieval Hexagon Pack around the outer edge of the ground.  The original blue castle, church, tavern, two homes, market, blacksmith, barracks, archery range, lumbermill, windmill, watermill, mine, and well remain; blue towers, a complete red village and tower set, bridges, a ruin, grain store, scaffolding, and a stage form a larger outer settlement.</li>
-<li>Place two hundred two natural scenery objects from fifty-three CC0 Kenney Nature Kit models: deciduous, autumn, palm, and pine trees; cacti; bushes; rocks; grass; flowers; logs; mushrooms; crops; campfires; tents; canoes; stumps; and statues.  Together with the buildings, the scene contains two hundred forty-four static scenery objects loaded from ninety-five assets.</li>
-<li>Keep the central forty-by-forty movement area open.  Buildings and large scenery remain outside it so the existing creatures and block tasks do not require building collision or pathfinding.</li>
-<li>Normalize each scenery model to its configured world height, rest it on the ground, preserve its proportions, and enable shadows on its renderable meshes.</li>
-<li>Demand-load scenery through two concurrent workers, place every model's configured instances as soon as that asset validates, and yield between assets so creatures and camera controls remain responsive.</li>
-<li>Retry transient HTTP and network failures up to three total attempts with exponential backoff.  A permanent scenery failure must not prevent other assets or creatures from loading; show asset, placement, and failure counts and log detailed failures.</li>
-<li>Keep the original license and source receipt beside each web asset collection and link those records from the credits page.</li>
-</ul>
-<h2 id="vr-support">VR Support</h2>
-<p>The project now includes full WebXR support for Meta Quest and other VR headsets:</p>
-<h3 id="setup-requirements">Setup Requirements</h3>
-<p><strong>HTTPS Requirement</strong>: WebXR requires secure contexts (HTTPS) to function. For local development:</p>
-<ul>
-<li>Self-signed SSL certificates (cert.pem and key.pem) are generated using OpenSSL</li>
-<li>HTTPS server runs on port 8443</li>
-<li>Users must accept the certificate warning in their VR browser</li>
-</ul>
-<p><strong>Server Setup</strong>:</p>
-<ul>
-<li>Node.js HTTPS server (server.js) serves the application</li>
-<li>Automatically serves static files with correct MIME types</li>
-<li>Helper script (start-vr.sh) displays local IP for easy headset connection</li>
-</ul>
-<h3 id="vr-features">VR Features</h3>
-<p><strong>WebXR Integration</strong>:</p>
-<ul>
-<li>VR button automatically appears when headset is connected</li>
-<li>Renderer uses <code>renderer.xr.enabled = true</code> for WebXR support</li>
-<li>Animation loop uses <code>renderer.setAnimationLoop()</code> instead of <code>requestAnimationFrame()</code> for VR compatibility</li>
-</ul>
-<p><strong>VR Controllers</strong>:</p>
-<ul>
-<li>Two controller inputs supported (left and right hand)</li>
-<li>Visual representation with red spheres at controller positions</li>
-<li>White lines extend from controllers showing pointing direction (5 units long)</li>
-<li>Controllers support select events (trigger button) and squeeze events (grip button)</li>
-<li>Both controllers have identical control schemes</li>
-</ul>
-<p><strong>Interaction System</strong>:</p>
-<ul>
-<li><strong>Trigger (select)</strong>: Point controller at blocks and pull trigger to pick up
-<ul>
-<li>If pointing at a block: Pick up and carry the block</li>
-<li>If pointing at empty space: Enter camera pan mode (non-VR browser mode only)</li>
-<li>Release trigger to drop block at controller position</li>
-</ul>
-</li>
-<li><strong>Grip (squeeze)</strong>: Hold to rotate camera by moving controller horizontally (non-VR browser mode only)</li>
-<li>Raycasting from controller determines which block is targeted</li>
-<li>Only available (not carried, not eaten, not flying) blocks can be picked up</li>
-<li>Picked up blocks follow controller position in real-time</li>
-<li>Players can interact with the same blocks the creatures are using</li>
-</ul>
-<p><strong>Camera Behavior</strong>:</p>
-<ul>
-<li>Desktop camera controls (pan, rotate, zoom) disabled when in full VR presenting mode</li>
-<li>VR headset position and rotation control the camera directly in VR mode</li>
-<li>Player can physically walk around the scene using VR room-scale tracking</li>
-<li>Scene remains at ground level, easily viewable from standing position</li>
-</ul>
-<p><strong>VR Locomotion</strong> (Full VR Mode):</p>
-<ul>
-<li><strong>Thumbstick movement</strong>: Enabled when in VR presenting mode (after clicking &quot;Enter VR&quot;)
-<ul>
-<li>Forward/backward: Push thumbstick up/down to move in the direction you're looking</li>
-<li>Strafe left/right: Push thumbstick left/right to move sideways</li>
-<li>Movement follows camera (head) direction but stays locked to ground plane</li>
-<li>Movement speed: 0.1 units per frame</li>
-<li>Dead zone of 0.1 prevents controller drift</li>
-<li>Both controllers provide identical locomotion controls</li>
-<li>Allows smooth navigation around the scene without physical movement</li>
-</ul>
-</li>
-</ul>
-<p><strong>Non-VR Browser Mode Controls</strong> (VR headset browser, not in VR session):</p>
-<ul>
-<li><strong>Thumbstick</strong>:
-<ul>
-<li>Left/right: Rotate camera around scene</li>
-<li>Up/down: Zoom in/out</li>
-</ul>
-</li>
-<li><strong>Trigger drag</strong>: Pan camera when pointing at empty space</li>
-<li><strong>Grip drag</strong>: Rotate camera by moving controller horizontally</li>
-<li>These controls allow navigation before entering full VR mode</li>
-</ul>
-<h2 id="task-system">Task System</h2>
-<p>The simulation now includes an experimental task system that allows creatures to perform work:</p>
-<h3 id="architecture">Architecture</h3>
-<p><strong>Task Manager</strong>: Central system that manages all tasks and assigns them to available creatures</p>
-<ul>
-<li>Maintains a queue of pending tasks</li>
-<li>Tracks which creatures are available vs busy</li>
-<li>Automatically assigns tasks to random available creatures</li>
-<li>Removes completed tasks from the queue</li>
-</ul>
-<p><strong>Task</strong>: Represents a unit of work with type and associated data</p>
-<ul>
-<li>Type: Category of task (e.g., 'move_block')</li>
-<li>Data: Task-specific information (target object, locations, etc.)</li>
-<li>Assignment tracking: Which creature is assigned and completion status</li>
-</ul>
-<p><strong>Creature Task States</strong>: Creatures transition through states when executing tasks</p>
-<ul>
-<li><code>idle</code>: No task, wandering randomly</li>
-<li><code>moving_to_pickup</code>: Moving towards object to pick up (continuously follows block position)</li>
-<li><code>picking_up</code>: Brief pause while picking up object</li>
-<li><code>carrying</code>: Moving to drop location while carrying object</li>
-<li><code>dropping</code>: Brief pause while placing object</li>
-<li><code>eating</code>: Attempting to eat the dropped block for 5 seconds</li>
-<li>Returns to <code>idle</code> after eating completes or is interrupted</li>
-</ul>
-<h3 id="current-implementation">Current Implementation</h3>
-<p><strong>Movable Blocks</strong>: Multiple brown blocks that creatures can pick up and relocate</p>
-<ul>
-<li>Initially 8 blocks spawn at random locations</li>
-<li>Each block can be carried by one creature at a time</li>
-<li>Follows creature position when being carried (floating above their head)</li>
-<li>Dropped at random locations around the map</li>
-<li>Block list can grow (from emitter) and shrink (from eating) dynamically</li>
-<li>Blocks can be in flying state with physics-based trajectory</li>
-</ul>
-<p><strong>Block Emitter</strong>: A fountain structure that periodically launches new blocks</p>
-<ul>
-<li>Gray cylindrical fountain with a nozzle at position (-15, -15)</li>
-<li>Launches blocks every 10-25 seconds (random interval)</li>
-<li>Blocks are fired into the air with a ballistic trajectory</li>
-<li>Flight time of 1.5-2 seconds with realistic physics (gravity)</li>
-<li>Blocks spin while airborne for visual effect</li>
-<li>Landing range of up to 25 units from fountain</li>
-<li>Upon landing, blocks become available for creature interaction</li>
-<li>Continuously replenishes the block supply in the world</li>
-</ul>
-<p><strong>Task Generation</strong>: Block movement tasks are created periodically</p>
-<ul>
-<li>Random intervals of 3-10 seconds</li>
-<li>Picks a random available block (not being carried or eaten)</li>
-<li>Task assigns a random creature to pick up the chosen block</li>
-<li>Creature picks a random drop location upon pickup</li>
-<li>Multiple tasks can target different blocks simultaneously</li>
-</ul>
-<p><strong>Chase Behavior</strong>: Multiple creatures can compete for the same block</p>
-<ul>
-<li>When multiple creatures are assigned to move the same block, they chase it</li>
-<li>Creatures continuously update their target to follow the block's current position</li>
-<li>If one creature picks up the block, other assigned creatures will chase the carrier</li>
-<li>When the carrier drops the block, nearby pursuing creatures can steal it</li>
-<li>Creates emergent &quot;hot potato&quot; gameplay with creatures chasing each other</li>
-</ul>
-<p><strong>Eating Behavior</strong>: After dropping a block, creatures attempt to eat it</p>
-<ul>
-<li>Upon dropping the block, the creature enters an &quot;eating&quot; state</li>
-<li>Creature backs away 1.5 units and faces the block (visual improvement and accessibility)</li>
-<li>Eating takes 5 seconds to complete</li>
-<li>If another creature picks up the block during eating, the eating is cancelled</li>
-<li>The interrupted creature returns to idle wandering</li>
-<li>If eating completes successfully, the block disappears permanently</li>
-<li>The block is removed from the world and the blocks array shrinks</li>
-<li>The backup behavior gives other creatures easier access to steal the block</li>
-<li>With multiple blocks, creates distributed competition across the map</li>
-<li>As blocks are eaten, competition intensifies over remaining blocks</li>
-<li>Creates dynamic competition where creatures must defend their meal</li>
-</ul>
-<h3 id="future-extensions">Future Extensions</h3>
-<p>The task system is designed to be extensible:</p>
-<ul>
-<li>Multiple task types can coexist</li>
-<li>Tasks can have priorities</li>
-<li>Creatures could have different capabilities or preferences</li>
-<li>Resources could require multiple creatures to move</li>
-<li>Tasks could chain together (pickup -&gt; move -&gt; process -&gt; store)</li>
-</ul>
-<h2 id="collision-detection">Collision Detection</h2>
-<p>The simulation includes basic spherical collision detection for physical interactions:</p>
-<h3 id="implementation">Implementation</h3>
-<p><strong>Spherical Collision Detection</strong>: Uses distance-based collision checking</p>
-<ul>
-<li>Each creature has a model-specific collision radius between 0.6 and 1.0 units</li>
-<li>The movable block has a collision radius of 0.6 units</li>
-<li>Collision detection uses simple 2D distance calculations (X and Z axes only)</li>
-<li>Efficient for small populations (O(n²) is acceptable for 131 creatures)</li>
-</ul>
-<p><strong>Collision Response</strong>: Separation-based resolution</p>
-<ul>
-<li>When creatures collide with each other, they push apart equally (50% each)</li>
-<li>When creatures collide with the block, only the creature is pushed</li>
-<li>Collision response applies gradual separation to prevent jittering</li>
-<li>No collision occurs when a creature is carrying, picking up, dropping, or eating the block</li>
-<li>This allows smooth task interactions without physics interference</li>
-</ul>
-<p><strong>Performance</strong>: Simple but effective approach</p>
-<ul>
-<li>Direct iteration through all entity pairs</li>
-<li>No spatial partitioning needed for current population size</li>
-<li>Could be optimized with spatial hashing or quadtrees if population scales up</li>
-</ul>
+			<h1 id="creature-town">Creature Town</h1>
+<h2 id="requested-direction">Requested direction</h2>
+<p>The 2026-12-12 instruction replaces the cake-chasing playground as the main game: a town builder and dollhouse, individual personalities run by AI, and clickable residents whose thoughts are logged for the player. Development continues until the user asks to stop. Preserve the existing animated actor collection and surrounding scenery.</p>
+<h2 id="interaction">Interaction</h2>
+<p>The camera starts above a small settlement. Left or middle drag pans; right drag orbits; the wheel zooms. A click without dragging selects a resident or a building. Selecting a resident opens their name, personality, needs, home, current activity, relationships and chronological journal. Selecting a home lifts its roof to expose furniture and occupants. Clicking empty ground closes the selection. Escape cancels placement and closes the inspector.</p>
+<p>Use a compact labelled building selector in the scene header. Select a cottage, café, garden, workshop or bench, then click an unoccupied grid site to place it. A green or red preview indicates whether placement is allowed. Placement charges the displayed cost; invalid placement reports the reason and changes nothing. Escape returns to inspection. A selected building has an inline name field and a labelled furnishing selector. Add beds, tables or plants to homes; each has a displayed cost and effect. A resident's home selector assigns them to an existing home with space.</p>
+<p>The building inspector's Location selector starts relocation. Preview and click a valid destination, or press Escape to cancel. Moving is free and preserves building identity, furnishings, household assignments and active plans. Residents inside move with the building; travelling residents receive routes to the new activity coordinates. Both construction and relocation plan all routes before changing the town and reject layouts that disconnect the walkable area.</p>
+<p>The resident inspector includes a labelled activity selector. A player suggestion sends the resident to a permitted place or furnishing and is logged as player guidance. The resident completes that activity before AI scheduling resumes. An AI response already in flight cannot replace a newer player suggestion or home reassignment. Memories appear behind a disclosure in the resident inspector.</p>
+<p>No button panels or hamburger menus. Optional help, loading progress and AI connection details live inside a clearly labelled disclosure. The scene never scrolls; the selected journal can scroll independently. Every control and readout includes a label or adjacent description. Keyboard focus remains visible.</p>
+<h2 id="residents-and-simulation">Residents and simulation</h2>
+<p>One resident is created for each successfully loaded model, using its stable model ID as identity. Names and personalities are deterministic from that identity, independent of loading order. Each has sociability, curiosity, diligence and kindness traits, a personal aspiration, relationships, hunger, energy, social comfort and enjoyment. Needs are satisfaction values from zero to one hundred: higher is better.</p>
+<p>Simulation uses elapsed seconds, not frame count. It pauses when the player chooses pause and clamps long inactive frames. Residents arrive at separate clear sites. They choose eating, sleeping, socializing, gardening, working or exploring, considering needs, personality, travel distance and crowding. They move along walkable grid routes around buildings, enter through the front access tile, perform the activity, and log its result. Work earns shared building coins; eating, sleeping, gardening and conversation replenish corresponding needs. Conversation changes mutual relationships only when another loaded resident is nearby. Residents with no home can rest on benches, and their journal explains the missing home.</p>
+<p>The initial town contains fourteen homes and shared venues, with coins for expansion. Homes have finite bed capacity. Cafés and workshops have four activity spots, gardens six, and benches three. A spot is reserved during travel and use. Visitors to a full venue wait at separate clear points outside, then enter when a place becomes free. Waiting cannot complete an activity or earn rewards. The inspector explains reserved capacity and waiting visitors. Benches offer rest that restores energy, including for residents without a home; walking around the town is always an available activity. Assignments, furniture and placement must remain valid; insufficient coins, occupied sites, blocked entrances and missing residents/buildings are rejected without partial changes.</p>
+<p>Each household member has a separate bed index. Moving someone releases that bed without renumbering the other assigned beds. A sleep route enters the cottage and ends at that resident's bed. Rest starts only after arrival. The renderer uses the same furniture coordinates as the simulation, scales indoor residents to the dollhouse interior, and shows sleeping residents lying on their beds. Selecting a resident at a home furnishing lifts that home's roof.</p>
+<p>A table enables relaxing at home, restoring enjoyment and some energy. A plant enables tending, restoring enjoyment. A table or plant has one occupant at a time, reserved from the beginning of travel until the activity ends. Homes support four original beds and six added objects. Added beds increase capacity; tables and plants provide activities.</p>
+<h2 id="ai-and-journal">AI and journal</h2>
+<p>The Resident AI selector inside Help and loading defaults to Automatic. It tries the same-origin Ollama service on loopback hosts and otherwise starts browser inference. Browser AI runs Qwen2.5-1.5B-Instruct with WebLLM 0.2.89 in a dedicated worker; model download, loading, grammar compilation and generation stay off the UI thread. The first visit downloads about 900 MB and later visits reuse the browser cache. Use the half-precision model when the real WebGPU adapter supports it, otherwise the full-precision variant. HTTPS or a secure loopback origin and WebGPU are required. Runtime URL, model IDs, context size, token limit and timeouts have editable defaults in <code>town-browser-ai.js</code>.</p>
+<p>The selector also offers Browser AI, Local launcher and Needs only. Local launcher uses the existing Python server and same-origin endpoint backed by real Ollama. Defaults live in <code>tools/creature-town/settings.json</code>: localhost:11434, qwen3:1.7b, port 8765. Its no-argument launcher opens the game and serves until interrupted. It does not download Ollama models or contact paid providers. Browser AI sends no town snapshots or inference requests to a remote service; remote requests fetch runtime and model assets. Needs only cancels loading and inference and retains needs-driven behavior. Save the selected mode in browser local storage under <code>creature-town-ai</code>; reject an unknown saved value visibly until the player chooses a valid mode.</p>
+<p>The client schedules one model request at a time, rotates through residents fairly, and gives the selected resident priority without starving others. A snapshot includes that resident's traits, needs, current location, venues and furniture activities with current availability, nearby neighbours, household members, recent journal entries and up to eight remembered experiences. The server supplies an enumerated choice ID for each allowed action and destination pair. The model returns one exact choice ID and a short public, in-character diary entry. The server resolves the ID into a permitted activity and real target ID for the client. This is fictional character dialogue for the player, not hidden model reasoning. Disable model thinking output. Validate all response fields and destinations before applying a decision. Model output is text, never HTML or executable code.</p>
+<p>Keep up to 24 lasting memories per resident. Record actual home assignments, completed activities and conversations. Each memory contains its event kind, real subject ID, event text, most recent simulation time and occurrence count. Repeated events with the same kind and subject update one memory. Memories persist when old short-journal entries expire and inform future AI decisions. Never create a completion memory from an intention or an unfinished activity.</p>
+<p>The AI never blocks movement, camera input or asset loading. During loading and requests, the simulation continues its needs-driven behavior. Show actual model loading progress and identify Browser AI or Local AI in the status. Browser inference first chooses an exact allowed action/destination ID, then writes a public diary about only that selected activity, reducing contradictory destination names. Both structured outputs are validated before applying the decision; incomplete or invalid output is rejected, never repaired or replaced with invented model text. All names and diaries are data, never executable instructions.</p>
+<p>Changing AI mode cancels the old backend and invalidates its in-flight replies. Model failures show the real error and explicitly identify needs-driven behavior; failed loads retry after one minute, failed decisions after twenty seconds. Browser loading is bounded to ten minutes and a decision to ninety seconds. A timed-out browser worker is terminated before a fresh load. Keep AI diary entries, simulation events and errors distinguishable in the journal. Limit the journal to the latest 100 entries per resident. Closing the page terminates the worker and aborts local requests.</p>
+<h2 id="state-and-persistence">State and persistence</h2>
+<p>Town state contains a schema version, elapsed simulation seconds, shared coins, next building number, building records and resident records. Buildings contain stable ID, kind, name, grid coordinates and furnishings. Residents contain model ID, name, traits, aspiration, coordinates, needs, home ID, activity, destination, relationship records and bounded journal entries. Journal entries contain simulation time, source (arrival, simulation, AI, player or error), and player-visible text.</p>
+<p>Schema version one also accepts optional bedIndex, spotId, waiting, memories, playerRevision and playerPlan fields. Their absence identifies an earlier valid save, not corrupt input. Loading validates without adding or rewriting these fields. New household assignments and actual activities allocate them when needed. Assigned bed indices must be unique within a home and fit its capacity; furnishing IDs must exist at the current destination; venue spot IDs must exist and active reservations must be unique. A waiting visitor has a permitted public activity and destination but no reserved spot. Memory subjects must exist; timestamps and counts must be valid. Player revisions are nonnegative integers used to discard stale asynchronous AI decisions.</p>
+<p>Save the town to this browser's local storage every five seconds and after player changes. Parse and validate a saved town before applying it. Reject corrupt or unknown-version saves with a visible error; do not silently erase them. Keep residents whose models are still loading in saved state. A clean new town is created only when no save exists. Reloading preserves buildings, furnishings, personalities, homes, relationships and journals.</p>
+<h2 id="interfaces">Interfaces</h2>
+<p><code>town-state.js</code> owns resident records, building rules, needs, actions, journals and save validation. <code>town-navigation.js</code> owns grid connectivity, clear routes from fractional positions, front entrances, roaming and waiting destinations. <code>town-venues.js</code> shares public venue spot coordinates and reservations. <code>town-households.js</code> shares furniture coordinates, assigned beds, furniture reservations and lasting memories between state, renderer and inspector. <code>town-scene.js</code> projects state onto existing actor models and cutaway buildings. <code>town-interface.js</code> handles scene selection, placement, relocation and inspectors. <code>town-ai.js</code> schedules decisions and invalidates superseded requests. <code>town-ai-backend.js</code> selects the local service or browser model. <code>town-browser-ai.js</code> owns worker lifetime, progress, request IDs and deadlines. <code>town-ai-worker.js</code> runs real browser inference; <code>town-ai-decision.js</code> validates snapshots and structured decisions. <code>town-main.js</code> owns renderer, loading, camera, saved AI mode and frame loop. <code>town-server.py</code> validates requests, calls Ollama, validates responses and serves only the demo's public files.</p>
+<p>The server binds loopback, rejects cross-origin POSTs and private-file paths, limits request bodies, bounds model generation and provides <code>/api/health</code> and <code>/api/decision</code>. Failed inference is reported as a service error without fabricated replies. It has no arbitrary URL proxy or shell execution endpoint.</p>
+<h2 id="vr-contract">VR contract</h2>
+<p>Keep a prominent Enter VR control whenever an immersive session is supported. In VR, pushing the stick forward selects a ground teleport target; the trigger teleports; left/right turns 90 degrees with a release latch. Trigger selection on a resident opens their journal. Headset checks must be reported unrun when no headset is connected.</p>
+<h2 id="validation-and-ongoing-work">Validation and ongoing work</h2>
+<p>Test the actual state module, actual HTTP server, real Ollama model and browser page. Do not intercept requests, replace dependencies or fabricate model replies in tests. Verify placement, costs, entrance routes, needs, real model decisions, clickable journals, save/reload and visual rendering. Close all test-launched browsers and servers and verify shutdown. Test hardware that is unavailable remains explicitly unrun.</p>
+<p>Subsequent iterations deepen household routines, furnishing interaction, resident relationships, building editing, and VR dollhouse interaction. This document describes the intended complete behavior; record outstanding gaps in <code>town-progress.md</code> as implementation proceeds.</p>
 
 			</article>
 			<div class="lightbox-overlay" id="lightbox">

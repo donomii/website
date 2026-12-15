@@ -1,4 +1,4 @@
-import { connect, createInhabitant, createStation, walk } from "../../projects/games/accumulative-station/station.mjs";
+import { connect, createInhabitant, createStation, walk } from "../../projects/games/accumulative-station/station.js";
 import { stationHangar } from "./station-hangar.js?v=20261111";
 import { stationModels } from "./station-models.js?v=20261111";
 
