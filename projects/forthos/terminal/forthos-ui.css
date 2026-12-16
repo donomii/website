@@ -1,0 +1,94 @@
+/* forthos-ui.css -- Minimal styling for the embeddable ForthOS browser widget. */
+.forthos-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #10131a;
+  color: #e8ecf4;
+  border: 1px solid #2a3142;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.forthos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.forthos-status {
+  color: #8fb4ff;
+  font-size: 0.85rem;
+}
+
+.forthos-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.forthos-actions button,
+.forthos-upload {
+  background: #1d2332;
+  color: #e8ecf4;
+  border: 1px solid #3a445d;
+  border-radius: 5px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.forthos-actions button:hover,
+.forthos-upload:hover {
+  background: #2b344a;
+}
+
+.forthos-panes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.forthos-term {
+  margin: 0;
+  min-height: 22rem;
+  max-height: 30rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: #080a0f;
+  color: #dce6f5;
+  border: 1px solid #242b3b;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+}
+
+.forthos-term:focus {
+  border-color: #7aa2f7;
+}
+
+.forthos-gfx-wrap {
+  background: #080a0f;
+  border: 1px solid #242b3b;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.forthos-canvas {
+  display: block;
+  width: 384px;
+  height: 192px;
+  image-rendering: pixelated;
+  background: #102030;
+}
+
+@media (max-width: 820px) {
+  .forthos-panes {
+    grid-template-columns: 1fr;
+  }
+}
