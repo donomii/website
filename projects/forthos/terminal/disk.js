@@ -45,11 +45,19 @@ export async function openDisk() {
   const directory = await root.getDirectoryHandle("forthos", { create: true });
   let marker = await existing(directory, "installing");
   let file = await existing(directory, "root.ext4");
-  if (!file) {
+  const versionFile = await existing(directory, "seed.sha256");
+  const currentSha = versionFile ? await (await versionFile.getFile()).text() : "";
+  if (!file || currentSha !== geometry.sha256) {
     marker = await directory.getFileHandle("installing", { create: true });
     file = await directory.getFileHandle("root.ext4", { create: true });
+    await seedVolume(file, geometry);
+    const vf = await directory.getFileHandle("seed.sha256", { create: true });
+    const vw = await vf.createWritable();
+    await vw.write(geometry.sha256);
+    await vw.close();
+  } else if (marker && (await file.getFile()).size === 0) {
+    await seedVolume(file, geometry);
   }
-  if (marker && (await file.getFile()).size === 0) await seedVolume(file, geometry);
   const disk = await file.createSyncAccessHandle();
   try {
     if (disk.getSize() !== geometry.bytes) throw new Error("Stored root disk has an unexpected size.");
