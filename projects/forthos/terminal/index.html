@@ -2,25 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ForthOS (Pure JavaScript)</title>
-  <link rel="stylesheet" href="forthos-ui.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>ForthOS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="xterm.css">
   <style>
-    body { margin: 0; padding: 1.5rem; background: #0a0c10; color: #e8ecf4; font-family: system-ui, sans-serif; }
-    main { max-width: 1120px; margin: 0 auto; }
-    p.hint { color: #9aa5be; font-size: 0.9rem; }
+    :root { color-scheme: dark; background: #15191c; }
+    body { margin: 0; }
+    main { position: fixed; inset: 0; padding: clamp(8px, 2vw, 22px); box-sizing: border-box; }
+    #terminal { width: 100%; height: 100%; }
+    .xterm { height: 100%; }
+    #terminal .xterm-viewport { background: #15191c; }
   </style>
 </head>
 <body>
-  <main>
-    <div id="forthos-root"></div>
-    <p class="hint">Click the terminal pane and type commands (e.g. <code>help</code>, <code>ls</code>, <code>type hello.txt</code>, <code>tone 440 200</code>, <code>run /bin/hello.f</code>). Press <code>Ctrl+\</code> or click <strong>Reset Apps</strong> to terminate running apps and return to the terminal.</p>
-  </main>
-  <script src="forthos-bundle.js"></script>
-  <script src="forthos-core.js"></script>
-  <script src="forthos-embed.js"></script>
-  <script>
-    ForthOS.mount(document.getElementById("forthos-root"));
-  </script>
+  <main aria-label="ForthOS console"><div id="terminal"></div></main>
+  <script type="module" src="terminal.js"></script>
 </body>
 </html>
+
