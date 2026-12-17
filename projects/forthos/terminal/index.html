@@ -9,14 +9,15 @@
   <style>
     :root { color-scheme: dark; background: #15191c; }
     body { margin: 0; }
-    main { position: fixed; inset: 0; padding: clamp(8px, 2vw, 22px); box-sizing: border-box; }
-    #terminal { width: 100%; height: 100%; }
+    main { position: fixed; inset: 0; padding: clamp(8px, 2vw, 22px); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+    #display { align-self: flex-start; width: 512px; max-width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #2b353c; background: #102030; flex: 0 0 auto; }
+    #terminal { width: 100%; flex: 1 1 auto; min-height: 0; }
     .xterm { height: 100%; }
     #terminal .xterm-viewport { background: #15191c; }
   </style>
 </head>
 <body>
-  <main aria-label="ForthOS console"><div id="terminal"></div></main>
+  <main aria-label="ForthOS console"><canvas id="display" width="256" height="128" hidden></canvas><div id="terminal"></div></main>
   <script type="module" src="terminal.js"></script>
 </body>
 </html>

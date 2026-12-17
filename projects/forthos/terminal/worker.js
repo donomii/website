@@ -69,6 +69,20 @@ async function boot(disk) {
       volume.set(bytes, offset);
       return 1;
     },
+    display_present(pointer, width, height) {
+      const bytes = (width >>> 0) * (height >>> 0) * 4;
+      const pixels = span(pointer, bytes).slice();
+      postMessage({ type: "display", width: width >>> 0, height: height >>> 0, pixels }, [pixels.buffer]);
+      return 1;
+    },
+    audio_play(pointer, bytes, rate, channels) {
+      const pcm = span(pointer, bytes >>> 0).slice();
+      postMessage({ type: "audio", pcm, rate: rate >>> 0, channels: channels >>> 0 }, [pcm.buffer]);
+      return 1;
+    },
+    rng_u32() {
+      return crypto.getRandomValues(new Uint32Array(1))[0];
+    },
   } });
   machine = instance.exports;
   if (machine.muk_browser_boot(volume.length / 512) !== 0) {
