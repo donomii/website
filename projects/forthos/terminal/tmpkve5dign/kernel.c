@@ -1,0 +1,8 @@
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/primitives_bulk.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/primitives_core.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/primitives_ipc.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/primitives_kernel.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/primitives_memory.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/runtime.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/native32/runtime_state.c"
+#include "/Users/user/git/racketprogs/forthOS/kernel/wasm32/browser.c"
